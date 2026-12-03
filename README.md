@@ -1,5 +1,7 @@
 # wiki-this
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
 An agent skill that builds one merged, local wiki from the folders, repos or projects you name.
 Articles, guides and a glossary land as ordinary HTML on your machine. A normal run sends
 nothing anywhere.
