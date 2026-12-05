@@ -1,0 +1,177 @@
+/* Truffle topic: page parts on top of the shared shell (assets/shell/base.css).
+   Same scale as the shell: type 12/14/16/20/28/44, weights 400/500/600, space 4-64, radius 4.
+   The accent only marks bars, focus and the current item; it never carries text. */
+.hd{padding:48px 0 24px;grid-column:1 / -1}
+.hd h1{font-size:44px;max-width:18ch}
+.dek{margin-top:12px;font-size:20px;line-height:1.4;color:var(--body);max-width:40ch}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--mute);margin-bottom:16px}
+.lede{grid-column:1 / span 8}
+.card{grid-column:9 / span 4;align-self:start;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px;display:grid;gap:8px}
+.card h2{font-size:16px}
+.card p{font-size:14px;color:var(--body)}
+.prose{grid-column:1 / span 8;font-size:16px;line-height:1.6;color:var(--body);display:grid;gap:16px}
+.prose h2,.blk h2{font-size:28px;color:var(--ink);margin-top:16px}
+.prose h3{font-size:20px;color:var(--ink)}
+.prose b{font-weight:600;color:var(--ink)}
+.blk{grid-column:1 / -1;padding:32px 0 0;display:grid;gap:16px}
+.blk>p{max-width:64ch;color:var(--body)}
+.fig{grid-column:1 / -1;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:24px;display:grid;gap:16px}
+.fig>.cap{font-size:14px;color:var(--mute);max-width:72ch}
+.fig .sc{overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig svg text{font-family:var(--f)}
+.side-note{grid-column:9 / span 4;align-self:start;font-size:14px;color:var(--body);border-left:2px solid var(--acc);padding:4px 0 4px 16px}
+.side-note b{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-bottom:4px}
+.unv{font-size:12px;font-weight:500;color:var(--mute);border:1px dashed var(--line);border-radius:var(--r);padding:0 6px;white-space:nowrap}
+
+/* hero illustration */
+.hero{grid-column:9 / span 4;align-self:center;color:var(--ink)}
+.hero svg{width:100%;height:auto;display:block}
+
+/* the 8 ideas */
+.ideas{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:idea}
+.idea{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px;display:grid;gap:8px;align-content:start}
+.idea .no{font-size:12px;font-weight:500;color:var(--mute)}
+.idea h3{font-size:20px}
+.idea p{font-size:14px;color:var(--body)}
+.idea .viz{height:64px;color:var(--ink)}
+.idea .viz svg{height:64px;width:auto;display:block}
+.idea a.link{justify-self:start;margin-top:4px}
+.idea:hover{border-color:var(--line)}
+
+/* learning path */
+.path{grid-column:1 / -1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel)}
+.path a{display:grid;gap:4px;padding:16px;border-right:1px solid var(--rule);min-height:96px}
+.path a:last-child{border-right:0}
+.path a:hover{background:var(--sel)}
+.path .st{font-size:12px;color:var(--mute)}
+.path .nm{font-size:16px;font-weight:500;color:var(--ink)}
+.path .tm{font-size:12px;color:var(--mute)}
+
+/* bar charts: real HTML text so labels never shrink */
+.bars{display:grid;gap:8px}
+.bars .row{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) minmax(96px,auto);gap:16px;align-items:center;font-size:14px}
+.bars .nm{color:var(--ink);font-weight:500}
+.bars .tr{height:16px;background:var(--sel);border-radius:2px;position:relative;overflow:hidden}
+.bars .tr i{position:absolute;top:0;bottom:0;left:0;background:var(--acc);border-radius:2px}
+.bars .tr i.rng{background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 9px)}
+.bars .tr i.ink{background:var(--ink)}
+.bars .v{color:var(--body);font-variant-numeric:tabular-nums;text-align:right}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-left:calc(min(200px,30%) + 16px)}
+
+/* season calendar */
+.cal{display:grid;grid-template-columns:minmax(140px,200px) repeat(12,minmax(0,1fr));gap:4px 0;font-size:12px;color:var(--mute)}
+.cal .h{text-align:center;padding-bottom:4px}
+.cal .nm{font-size:14px;font-weight:500;color:var(--ink);padding-right:16px;display:flex;align-items:center;min-height:32px}
+.cal .c{height:32px;border-left:1px solid var(--rule);display:flex;align-items:center}
+.cal .c i{display:block;height:16px;width:100%;background:var(--sel)}
+.cal .c.on i{background:var(--acc)}
+.cal .c.pk i{background:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:16px;height:8px;background:var(--acc)}
+.key i.pk{background:var(--ink)}
+.key i.off{background:var(--sel)}
+
+/* timeline */
+.tline{display:grid;gap:0;border-left:2px solid var(--rule);margin-left:8px}
+.tline li{list-style:none;position:relative;padding:0 0 24px 24px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px}
+.tline li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.tline li.key-ev:before{background:var(--acc);border-color:var(--acc)}
+.tline .yr{font-size:16px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.tline .ev{font-size:14px;color:var(--body)}
+.tline .ev b{display:block;font-size:16px;font-weight:500;color:var(--ink)}
+
+/* comparison table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl th{font-size:12px;font-weight:500;color:var(--mute)}
+.tbl td{color:var(--body)}
+.tbl td:first-child{color:var(--ink);font-weight:500}
+
+/* mini film: a stepped scene with a caption per frame */
+.film{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:center}
+.film .stage{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.film svg [data-in]{opacity:0;transition:opacity .4s}
+.film .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.film .ctl .n{font-size:12px;color:var(--mute);margin-left:8px;font-variant-numeric:tabular-nums}
+.film .caps{list-style:none;display:grid;gap:8px}
+.film .caps li{font-size:14px;color:var(--mute);padding:8px 0 8px 16px;border-left:2px solid var(--rule)}
+.film .caps li b{display:block;font-size:16px;font-weight:500;color:var(--mute)}
+.film .caps li[aria-current=step]{color:var(--body);border-left-color:var(--acc)}
+.film .caps li[aria-current=step] b{color:var(--ink)}
+.film .dots{display:flex;gap:4px}
+.film .dots i{width:16px;height:4px;border-radius:2px;background:var(--rule)}
+.film .dots i.on{background:var(--acc)}
+.pulse{transform-origin:center;transform-box:fill-box;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+.btn.sec[aria-pressed=true]{border-color:var(--ink);background:var(--sel)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center}
+.calc label{font-size:14px;font-weight:500;color:var(--ink);display:block;margin-bottom:8px}
+.calc input[type=range]{width:100%;height:40px;accent-color:var(--acc)}
+.calc .seg{display:flex;gap:8px;margin-bottom:16px}
+.calc .out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.calc .out div{display:grid;gap:4px}
+.calc .out b{font-size:28px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.calc .out span{font-size:12px;color:var(--mute)}
+
+/* rabbit holes */
+.holes{grid-column:1 / span 8;display:grid;gap:8px;border-top:1px solid var(--rule);padding-top:16px}
+.holes details.more .body{max-width:64ch}
+.holes details.more .body p+p{margin-top:8px}
+
+/* check yourself */
+.check,.next,main>.holes{max-width:760px}
+.check{grid-column:1 / span 8;padding-top:48px}
+.check h2{font-size:28px}
+.check>p{color:var(--body);margin-top:8px}
+.q fieldset{border:0;margin-top:24px}
+.q legend{font-size:16px;font-weight:500;color:var(--ink);margin-bottom:8px}
+.q label{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--body);cursor:pointer;min-height:44px}
+.q label.pick{color:var(--ink);font-weight:500}
+.q input{margin-top:4px;accent-color:var(--acc)}
+.fb{margin-top:12px;font-size:14px;color:var(--body);padding-left:16px;border-left:2px solid var(--acc)}
+.fb.bad{color:var(--ink);border-left-color:var(--ink)}
+
+/* next + sources */
+.next{grid-column:1 / span 8;margin-top:48px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel)}
+.next:hover{border-color:var(--ink)}
+.next span{font-size:12px;color:var(--mute)}
+.next b{display:block;font-size:20px;font-weight:600;color:var(--ink)}
+.srcs{display:grid;gap:4px}
+.srcs a{box-shadow:inset 0 -1px 0 var(--line)}
+.srcs a:hover{box-shadow:inset 0 -1px 0 var(--ink)}
+
+@media (prefers-reduced-motion:reduce){
+ .film svg [data-in]{transition:none}
+ .pulse{animation:none;opacity:.6}
+}
+@media (max-width:1100px){
+ .ideas{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .path{grid-template-columns:1fr}
+ .path a{border-right:0;border-bottom:1px solid var(--rule);min-height:0}
+ .path a:last-child{border-bottom:0}
+}
+@media (max-width:700px){
+ .hd{padding:24px 0 16px}
+ .hd h1{font-size:28px}
+ .dek{font-size:16px}
+ .card,.side-note{margin-top:24px}
+ .hero{max-width:240px;margin:24px auto 0}
+ .ideas{grid-template-columns:1fr;gap:16px}
+ .fig{padding:16px;margin-top:24px}
+ .fig .sc svg{min-width:600px}
+ .blk h2,.prose h2,.check h2{font-size:20px}
+ .film,.calc{grid-template-columns:1fr}
+ .bars .row{grid-template-columns:1fr auto;gap:4px 16px}
+ .bars .tr{grid-column:1 / -1;grid-row:2}
+ .axis{display:none}
+ .cal{grid-template-columns:96px repeat(12,minmax(0,1fr))}
+ .cal .nm{font-size:12px;padding-right:8px}
+ .tline li{grid-template-columns:1fr;gap:4px}
+ .calc .out b{font-size:20px}
+ .tbl{min-width:600px}
+ .next{margin-top:32px}
+}
