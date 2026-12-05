@@ -1,0 +1,282 @@
+[
+ {
+  "name": "index-1-1440",
+  "url": "index.html?look=1",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "index-1-390",
+  "url": "index.html?look=1",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "index-2-1440",
+  "url": "index.html?look=2",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "index-2-390",
+  "url": "index.html?look=2",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "scale-1-1440",
+  "url": "scale.html?look=1",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "scale-1-390",
+  "url": "scale.html?look=1",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "scale-2-1440",
+  "url": "scale.html?look=2",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "scale-2-390",
+  "url": "scale.html?look=2",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "light-1-1440",
+  "url": "light.html?look=1",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "light-1-390",
+  "url": "light.html?look=1",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "light-2-1440",
+  "url": "light.html?look=2",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "light-2-390",
+  "url": "light.html?look=2",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "big-bang-1-1440",
+  "url": "big-bang.html?look=1",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "big-bang-1-390",
+  "url": "big-bang.html?look=1",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "big-bang-2-1440",
+  "url": "big-bang.html?look=2",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "big-bang-2-390",
+  "url": "big-bang.html?look=2",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "gravity-1-1440",
+  "url": "gravity.html?look=1",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "gravity-1-390",
+  "url": "gravity.html?look=1",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "gravity-2-1440",
+  "url": "gravity.html?look=2",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "gravity-2-390",
+  "url": "gravity.html?look=2",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "stars-1-1440",
+  "url": "stars.html?look=1",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "stars-1-390",
+  "url": "stars.html?look=1",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "stars-2-1440",
+  "url": "stars.html?look=2",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "stars-2-390",
+  "url": "stars.html?look=2",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "galaxies-1-1440",
+  "url": "galaxies.html?look=1",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "galaxies-1-390",
+  "url": "galaxies.html?look=1",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "galaxies-2-1440",
+  "url": "galaxies.html?look=2",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "galaxies-2-390",
+  "url": "galaxies.html?look=2",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "dark-universe-1-1440",
+  "url": "dark-universe.html?look=1",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "dark-universe-1-390",
+  "url": "dark-universe.html?look=1",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "dark-universe-2-1440",
+  "url": "dark-universe.html?look=2",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "dark-universe-2-390",
+  "url": "dark-universe.html?look=2",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "rabbit-holes-1-1440",
+  "url": "rabbit-holes.html?look=1",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "rabbit-holes-1-390",
+  "url": "rabbit-holes.html?look=1",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "rabbit-holes-2-1440",
+  "url": "rabbit-holes.html?look=2",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "rabbit-holes-2-390",
+  "url": "rabbit-holes.html?look=2",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "lesson-1-1440",
+  "url": "lesson.html?look=1",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "lesson-1-390",
+  "url": "lesson.html?look=1",
+  "w": 390,
+  "h": 844,
+  "full": true
+ },
+ {
+  "name": "lesson-2-1440",
+  "url": "lesson.html?look=2",
+  "w": 1440,
+  "h": 900,
+  "full": true
+ },
+ {
+  "name": "lesson-2-390",
+  "url": "lesson.html?look=2",
+  "w": 390,
+  "h": 844,
+  "full": true
+ }
+]

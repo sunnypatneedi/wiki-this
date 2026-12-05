@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-page="glossary">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · The Universe Wiki</title>
+<link rel="stylesheet" href="../../assets/glossary/dict-tokens.css">
+<link rel="stylesheet" href="../../assets/glossary/glossary-shell.css">
+<link rel="stylesheet" href="../../assets/glossary/map.css">
+<script src="looks.js"></script>
+<script src="data.js"></script>
+<script src="../../assets/shell/look.js"></script>
+</head>
+<body>
+<div class="app">
+<aside class="side" aria-hidden="true"></aside>
+<div>
+<div class="top" role="banner">
+  <button class="icon" type="button" data-act="menu" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
+  <div class="search"><label class="sr" for="q">Search the wiki</label><input id="q" type="search" placeholder="Search" autocomplete="off"><kbd>⌘K</kbd></div>
+  <div class="r"><button class="icon snd" type="button" data-sound-toggle aria-pressed="false" title="Sound is off" aria-label="Turn sound on"><svg class="on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.5h3l3.5-3v9l-3.5-3h-3z"/><path d="M11 6c.9.8.9 2.2 0 3M12.7 4.5c1.8 1.6 1.8 5.4 0 7"/></svg><svg class="off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.5h3l3.5-3v9l-3.5-3h-3z"/><path d="M11.5 5.5l3 5M14.5 5.5l-3 5"/></svg></button></div>
+</div>
+<div class="mhead" role="banner"><span>The Universe <span class="sl">Wiki</span></span><span class="mr">
+  <button class="icon snd" type="button" data-sound-toggle aria-pressed="false" title="Sound is off" aria-label="Turn sound on"><svg class="on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.5h3l3.5-3v9l-3.5-3h-3z"/><path d="M11 6c.9.8.9 2.2 0 3M12.7 4.5c1.8 1.6 1.8 5.4 0 7"/></svg><svg class="off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.5h3l3.5-3v9l-3.5-3h-3z"/><path d="M11.5 5.5l3 5M14.5 5.5l-3 5"/></svg></button>
+  <button class="icon" type="button" data-act="menu" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
+</span></div>
+<div class="mchips" role="region" aria-label="Depth filter"><button class="it" type="button" data-src="" aria-pressed="true">Everything</button>
+        <button class="it" type="button" data-src="core" aria-pressed="false">Core 20%</button>
+        <button class="it" type="button" data-src="deep" aria-pressed="false">Rabbit holes</button></div>
+<div class="scrimd"></div>
+<div class="drawer" aria-label="Menu">
+  <div class="brand"><a href="index.html">The Universe <span class="sl">Wiki</span></a>
+    <button class="icon" type="button" data-act="menu" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </div>
+  <div class="nav">
+    <div><div class="lbl" id="sl">Depth</div><div role="group" aria-labelledby="sl"><button class="it" type="button" data-src="" aria-pressed="true">Everything</button>
+        <button class="it" type="button" data-src="core" aria-pressed="false">Core 20%</button>
+        <button class="it" type="button" data-src="deep" aria-pressed="false">Rabbit holes</button></div></div>
+    <nav>
+      <a class="it" href="index.html">Start here</a>
+      <a class="it" href="scale.html">1. How big is it?</a>
+      <a class="it" href="light.html">2. Light is a time machine</a>
+      <a class="it" href="big-bang.html">3. The Big Bang</a>
+      <a class="it" href="gravity.html">4. Gravity builds everything</a>
+      <a class="it" href="stars.html">5. Stars make the elements</a>
+      <a class="it" href="galaxies.html">6. Galaxies and the cosmic web</a>
+      <a class="it" href="dark-universe.html">7. The dark universe</a>
+      <a class="it" href="rabbit-holes.html">Rabbit holes</a>
+      <a class="it" href="glossary.html" aria-current="page">Glossary</a>
+      <a class="it" href="lesson.html">Test yourself</a>
+    </nav>
+  </div>
+</div>
+<main class="main" id="page-glossary">
+  <section class="ge-stage" id="graph" aria-labelledby="g-title">
+    <div class="ge-field"></div>
+    <div class="ge-view"><canvas class="ge-gl" aria-hidden="true"></canvas><div class="ge-labels" aria-hidden="true"></div><div class="ge-flat" hidden></div></div>
+    <div class="ge-slot ge-tl" data-map-obstacle>
+      <h1 id="g-title" class="ge-kick">Glossary</h1>
+      <p class="sr">A map of the universe terms. The A to Z list below has the same terms and definitions.</p>
+    </div>
+    <div class="ge-slot ge-tc" data-map-obstacle><div class="ge-chips" role="group" aria-label="Depth"><button class="ge-chip" type="button" data-src="" aria-pressed="true">Everything</button>
+        <button class="ge-chip" type="button" data-src="core" aria-pressed="false">Core 20%</button>
+        <button class="ge-chip" type="button" data-src="deep" aria-pressed="false">Rabbit holes</button></div></div>
+    <div class="ge-slot ge-tr" data-map-obstacle><div class="ge-switch" role="group" aria-label="View"><button type="button" data-view="map" aria-pressed="true">Map</button><button type="button" data-view="list" aria-pressed="false">List</button></div></div>
+    <div class="ge-slot ge-br" data-map-obstacle><div class="ge-zoom" role="group" aria-label="Map view">
+      <button class="ge-ic" type="button" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg></button>
+      <button class="ge-ic" type="button" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+      <button class="ge-ic" type="button" data-zoom="fit" aria-label="Fit the whole map (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5v-3h3M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3"/><circle cx="8" cy="8" r="1.6"/></svg></button>
+    </div></div>
+    <p class="ge-toast" aria-hidden="true"><span>Drag to turn</span><i></i><span>Scroll to zoom</span></p>
+    <aside class="ge-sheet" aria-label="Term definition" hidden></aside>
+  </section>
+  <h2 class="ge-listh" id="az">All terms, A to Z</h2>
+  <div class="tl" id="terms" aria-labelledby="az"></div>
+</main>
+</div>
+</div>
+<script src="../../assets/glossary/wire.js"></script>
+<script src="../../assets/glossary/map.js"></script>
+</body>
+</html>
