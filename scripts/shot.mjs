@@ -1,7 +1,7 @@
 // Wiki self-check: screenshots plus an audit per screen (AAA contrast, families, dead controls,
 // alignment, overflow, words, console errors), glossary frame time and sound gating.
 // Usage: node shot.mjs <wiki-dir> <screens.json> [out-dir] [name-filter]
-// screens.json: [{ name, url, w, h, full?, wait?, grid?, perf?, sound?, reducedMotion?, actions? }]
+// screens.json: [{ name, url, w, h, full?, wait? (extra ms after ready), grid?, perf?, sound?, reducedMotion?, actions? }]
 // actions: { click: sel } { fill: [sel, text] } { focus: sel } { scroll: sel } { open: sel }
 //          { attr: [sel, name, value] } { wait: ms }
 // Needs playwright-core (or playwright) and Chrome; CHROME overrides the browser path.
@@ -99,6 +99,21 @@ const overlay = () => {
   for (let i = 0; i < 12; i++) { const c = document.createElement('div'); c.style.cssText = `position:absolute;top:0;bottom:0;left:${L + i * (cw + gap)}px;width:${cw}px;background:rgba(255,0,80,.08);border-left:1px solid rgba(255,0,80,.5);border-right:1px solid rgba(255,0,80,.5)`; o.appendChild(c); }
   document.body.appendChild(o);
 };
+// Fonts loaded, the glossary map's 3.2 s intro skipped to its end state (same as check-glossary.mjs),
+// finite CSS/Web animations finished (sheets sliding in, fades; capped at 2 s), two frames.
+const settle = async () => {
+  await document.fonts?.ready;
+  window.__graph?.settle?.();
+  const raf = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  await raf();
+  const fin = document.getAnimations?.().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => {})) || [];
+  await Promise.race([Promise.all(fin), new Promise((r) => setTimeout(r, 2000))]);
+  await raf();
+};
+async function ready(p) {
+  await p.waitForLoadState('load');
+  for (const f of p.frames()) { await f.waitForLoadState('load').catch(() => {}); await f.evaluate(settle).catch(() => {}); }
+}
 const b = await chromium.launch({
   executablePath: process.env.CHROME || (fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined),
   channel: process.env.CHROME || fs.existsSync('/usr/bin/google-chrome') ? undefined : 'chrome',
@@ -113,7 +128,9 @@ for (const sc of screens) {
   await ctx.addInitScript(audioProbe);
   const p = await ctx.newPage();
   const errs = []; p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', (e) => errs.push(String(e)));
-  await p.goto(BASE + sc.url); await p.waitForTimeout(sc.wait ?? 900);
+  // Wait until the page is ready (see settle above) instead of a
+  // fixed sleep; a screen's own `wait` still adds a fixed pause after that for slow animations.
+  await p.goto(BASE + sc.url); await ready(p); if (sc.wait) await p.waitForTimeout(sc.wait);
   const audioBefore = await p.evaluate(() => window.__audio);
   for (const a of sc.actions || []) await act(p, a);
   const a = await p.evaluate(audit);
