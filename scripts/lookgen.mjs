@@ -7,16 +7,9 @@
 // accent never carries text and is kept out of the purple band.
 import { randomBytes } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
-import { oklchToHex, contrast } from './lookgen-lib.mjs';
+import { oklchToHex, contrast, FAMILIES } from './lookgen-lib.mjs';
+export { FAMILIES };
 
-// Text-capable families only (spec §6), with their Fontsource ids for self-hosting.
-export const FAMILIES = [
-  { f: 'Geist', id: 'geist' },
-  { f: 'Inter', id: 'inter' },
-  { f: 'IBM Plex Sans', id: 'ibm-plex-sans' },
-  { f: 'Hanken Grotesk', id: 'hanken-grotesk' },
-  { f: 'Space Grotesk', id: 'space-grotesk' },
-];
 const AAA = 7, UI = 3, TRIES = 5;
 
 const HOUSE = { dark: false, f: "'Inter'", font: 'inter', v: { paper: '#F5F4F0', panel: '#FFFFFF', raise: '#FFFFFF', ink: '#151515', body: '#272626', mute: '#4C4B48', rule: '#E2E0DA', line: '#8B8985', acc: '#1F5C99', sel: '#EAE8E2' } };

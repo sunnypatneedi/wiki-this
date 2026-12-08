@@ -1,10 +1,13 @@
 {
   "name": "wiki-this",
   "private": true,
-  "version": "1.3.1",
+  "version": "1.4.0",
   "license": "MIT",
   "description": "Agent skill that builds a local wiki with a pinned glossary map",
   "scripts": {
+    "test": "node --test scripts/check-wiki.test.mjs",
+    "check:repo": "node scripts/check-repo.mjs",
+    "check:wiki": "rm -rf /tmp/wiki-this-sample && sh scripts/build-sample.sh /tmp/wiki-this-sample && node scripts/check-wiki.mjs /tmp/wiki-this-sample",
     "fixture:glossary": "node scripts/build-glossary-fixture.mjs /tmp/glossary-fixture",
     "check:glossary": "node scripts/check-glossary.mjs /tmp/glossary-fixture /tmp/glossary-shots",
     "learning:compile": "node scripts/compile-learning-pack.mjs",

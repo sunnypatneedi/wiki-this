@@ -1,4 +1,4 @@
-name: Portable learning validation
+name: Skill checks
 on:
   pull_request:
   push:
@@ -16,6 +16,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run check:repo
+      - run: npm test
+      - run: npm run check:wiki
       - run: npm run learning:check
       - run: npx playwright install --with-deps chromium
       - run: npm run learning:browser

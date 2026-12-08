@@ -28,7 +28,7 @@ window.WIKI = {
 window.WIKI.byId = {
   "cache-control": {
     id: "cache-control", name: "Cache-Control", sec: "freshness",
-    src: ["mdn", "rfc"],
+    src: ["mdn", "rfc"], same: true,
     related: ["max-age", "private", "s-maxage"],
     used: ["freshness-lifetime", "shared-caches"],
     defs: {
@@ -38,7 +38,7 @@ window.WIKI.byId = {
   },
   "max-age": {
     id: "max-age", name: "max-age", sec: "freshness",
-    src: ["mdn", "rfc"],
+    src: ["mdn", "rfc"], same: true,
     related: ["cache-control", "s-maxage"],
     used: ["freshness-lifetime"],
     defs: {
@@ -48,7 +48,7 @@ window.WIKI.byId = {
   },
   "etag": {
     id: "etag", name: "ETag", sec: "validation",
-    src: ["mdn", "rfc"],
+    src: ["mdn", "rfc"], same: true,
     related: ["if-none-match"],
     used: ["validation"],
     defs: {
@@ -58,7 +58,7 @@ window.WIKI.byId = {
   },
   "if-none-match": {
     id: "if-none-match", name: "If-None-Match", sec: "validation",
-    src: ["mdn", "rfc"],
+    src: ["mdn", "rfc"], same: true,
     related: ["etag"],
     used: ["validation"],
     defs: {
@@ -68,7 +68,7 @@ window.WIKI.byId = {
   },
   "private": {
     id: "private", name: "private", sec: "shared",
-    src: ["mdn", "rfc"],
+    src: ["mdn", "rfc"], same: true,
     related: ["cache-control", "s-maxage"],
     used: ["shared-caches"],
     defs: {

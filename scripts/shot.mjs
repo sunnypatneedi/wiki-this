@@ -36,6 +36,15 @@ const audioProbe = () => {
     window[k] = class extends C { constructor(...a) { super(...a); window.__audio++; } };
   }
 };
+// Marks elements that get a click-type listener, so buttons wired with addEventListener (directly or
+// through a delegating ancestor) are not reported as dead controls.
+const listenProbe = () => {
+  const add = EventTarget.prototype.addEventListener;
+  EventTarget.prototype.addEventListener = function (type, fn, o) {
+    if (/^(click|pointerdown|pointerup|mousedown|keydown)$/.test(type) && this && this.nodeType === 1) this.__listened = true;
+    return add.call(this, type, fn, o);
+  };
+};
 const frameTime = () => new Promise((done) => {
   const t = []; let last = performance.now();
   const step = (now) => { t.push(now - last); last = now; if (t.length < 150) requestAnimationFrame(step); else { t.shift(); t.sort((a, b) => a - b); done({ medianMs: +t[t.length >> 1].toFixed(1), p95Ms: +t[Math.floor(t.length * 0.95)].toFixed(1), meanMs: +(t.reduce((a, b) => a + b, 0) / t.length).toFixed(1) }); } };
@@ -77,9 +86,15 @@ const audit = () => {
   let fr = null; const ifr = document.querySelector('iframe');
   try { if (ifr && ifr.contentDocument && ifr.contentDocument.body) fr = run(ifr.contentDocument, 'frame:'); } catch (e) { fr = 'blocked'; }
   // dead controls
+  // diagrams: text that renders outside its own <svg> box is clipped for the reader
+  const clipped = [];
+  document.querySelectorAll('svg').forEach((svg) => {
+    const b = svg.getBoundingClientRect(); if (!b.width || !b.height || svg.closest('[hidden],[aria-hidden="true"] svg')) return;
+    svg.querySelectorAll('text').forEach((t) => { const r = t.getBoundingClientRect(); if (r.width && (r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || r.bottom > b.bottom + 1)) clipped.push(t.textContent.trim().slice(0, 20)); });
+  });
   const dead = [];
   document.querySelectorAll('a').forEach((a) => { const h = a.getAttribute('href'); if (!h || h === '#') dead.push('a:' + a.textContent.trim().slice(0, 20)); });
-  document.querySelectorAll('button').forEach((b) => { const ok = b.disabled || b.type === 'submit' && b.form || ['data-act', 'aria-pressed', 'aria-expanded', 'data-src', 'aria-controls'].some((k) => b.hasAttribute(k)) || typeof b.onclick === 'function' || b.closest('.seg2'); if (!ok) dead.push('button:' + b.textContent.trim().slice(0, 20)); });
+  document.querySelectorAll('button').forEach((b) => { const ok = b.disabled || b.type === 'submit' && b.form || ['data-act', 'aria-pressed', 'aria-expanded', 'data-src', 'aria-controls'].some((k) => b.hasAttribute(k)) || typeof b.onclick === 'function' || b.closest('.seg2') || (() => { for (let e = b; e && e !== document.body; e = e.parentElement) if (e.__listened) return true; return false; })(); if (!ok) dead.push('button:' + b.textContent.trim().slice(0, 20)); });
   // alignment groups
   const groups = {};
   document.querySelectorAll('[data-al]').forEach((e) => { const r = e.getBoundingClientRect(); if (!r.width || getComputedStyle(e).display === 'none') return; for (const g of e.dataset.al.split(' ')) (groups[g] ||= []).push(g === 'right' ? r.right : g === 'top' ? r.top : r.left); });
@@ -87,10 +102,10 @@ const audit = () => {
   if (document.documentElement.clientWidth < 700) { delete groups.top; delete groups.right; }
   const al = Object.fromEntries(Object.entries(groups).filter(([, v]) => v.length > 1).map(([k, v]) => [k, +(Math.max(...v) - Math.min(...v)).toFixed(1)]));
   const W = document.documentElement.clientWidth;
-  const wide = [...document.querySelectorAll('body *')].filter((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width && r.right > W + 1 && cs.position !== 'fixed' && !el.closest('.mchips,.rail ol,.fig .sc,.drawer'); }).map((e) => e.tagName + '.' + e.className).slice(0, 3);
+  const wide = [...document.querySelectorAll('body *')].filter((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width && r.right > W + 1 && cs.position !== 'fixed' && !el.closest('.mchips,.rail ol,.fig .sc,.drawer'); }).map((e) => e.tagName + '.' + (e.getAttribute('class') || '')).slice(0, 3);
   const words = (document.body.innerText.match(/[A-Za-z0-9][A-Za-z0-9'’.\-+/]*/g) || []).length;
   return { words, sw: document.documentElement.scrollWidth, W, wide, aaa: me.aaa.slice(0, 5), aaaN: me.aaa.length, aaN: me.aa.length, small: me.small.slice(0, 3), fams: [...me.fams], n: me.n,
-    frame: fr === 'blocked' ? 'blocked' : fr && { aaaN: fr.aaa.length, aaa: fr.aaa.slice(0, 4), aaN: fr.aa.length, fams: [...fr.fams], n: fr.n }, dead: dead.slice(0, 6), deadN: dead.length, al, focus: document.activeElement?.matches(':focus-visible') ? document.activeElement.id : null };
+    frame: fr === 'blocked' ? 'blocked' : fr && { aaaN: fr.aaa.length, aaa: fr.aaa.slice(0, 4), aaN: fr.aa.length, fams: [...fr.fams], n: fr.n }, clipped: clipped.slice(0, 6), dead: dead.slice(0, 6), deadN: dead.length, al, focus: document.activeElement?.matches(':focus-visible') ? document.activeElement.id : null };
 };
 const overlay = () => {
   const m = document.querySelector('.main,.lmain'); const cs = getComputedStyle(m); const r = m.getBoundingClientRect();
@@ -119,13 +134,14 @@ const b = await chromium.launch({
   channel: process.env.CHROME || fs.existsSync('/usr/bin/google-chrome') ? undefined : 'chrome',
   args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'],
 });
-const rep = [], json = {};
+const rep = [], json = {}, failed = [];
 for (const sc of screens) {
   if (only && !sc.name.includes(only)) continue;
   // Phone widths run as a touch device (same as the dictionary's check), so touch-only copy and layout show.
   const touch = sc.touch ?? sc.w < 700;
   const ctx = await b.newContext({ viewport: { width: sc.w, height: sc.h }, hasTouch: touch, isMobile: touch, reducedMotion: sc.reducedMotion ? 'reduce' : 'no-preference' });
   await ctx.addInitScript(audioProbe);
+  await ctx.addInitScript(listenProbe);
   const p = await ctx.newPage();
   const errs = []; p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', (e) => errs.push(String(e)));
   // Wait until the page is ready (see settle above) instead of a
@@ -151,7 +167,14 @@ for (const sc of screens) {
   await p.screenshot({ path: path.join(outDir, sc.name + '.png'), fullPage: !!sc.full });
   if (sc.grid) { await p.evaluate(overlay); await p.screenshot({ path: path.join(outDir, 'grid-' + sc.name + '.png') }); }
   const line = `${sc.name} words:${a.words} err:${errs.length ? errs.join('|').slice(0, 120) : 0} hscroll:${a.sw > a.W ? a.sw : 0} wide:${a.wide.join(',') || 0} AAA-fail:${a.aaaN}/${a.n} AA-fail:${a.aaN} small:${a.small.length} fonts:${a.fams.join('|')} dead:${a.deadN} align:${JSON.stringify(a.al)}${a.frame ? ' frame:' + (a.frame === 'blocked' ? 'blocked' : `AAA-fail ${a.frame.aaaN}/${a.frame.n} AA-fail ${a.frame.aaN} fonts ${a.frame.fams.join('|')}`) : ''}${a.perf ? ' frame-ms:' + JSON.stringify(a.perf) : ''}${a.sound ? ' sound:' + JSON.stringify(a.sound) : ''}${a.focus ? ' focus:' + a.focus : ''}${a.hint ? ' hint:' + a.hint : ''}${a.aaaN ? ' :: ' + a.aaa.join(' ; ') : ''}${a.deadN ? ' :: ' + a.dead.join(',') : ''}`;
-  console.log(line); rep.push(line); await ctx.close();
+  // The pass bar, as code: SKILL.md no longer lists it.
+  const why = [errs.length && 'console-errors', a.sw > a.W && 'overflow', a.wide.length && 'clipped-wider-than-screen', a.aaaN && 'AAA', a.fams.length > 1 && 'families',
+    a.deadN && 'dead-controls', a.clipped && a.clipped.length && 'diagram-clipped', a.small.length && 'text-under-12px', Object.values(a.al || {}).some((v) => v > 0) && 'grid-misaligned',
+    a.frame && a.frame !== 'blocked' && a.frame.aaaN && 'frame-AAA', a.sound && a.sound.contextsBeforeGesture > 0 && 'audio-before-gesture'].filter(Boolean);
+  a.pass = !why.length; a.fail = why; if (why.length) failed.push(`${sc.name}: ${why.join(', ')}`);
+  console.log((why.length ? 'FAIL ' : 'ok   ') + line); rep.push(line); await ctx.close();
 }
 await b.close();
+console.log(failed.length ? `shot: ${failed.length} screen(s) failed\n  ${failed.join('\n  ')}` : 'shot: pass');
+process.exitCode = failed.length ? 1 : 0;
 if (!only) { fs.writeFileSync(path.join(outDir, 'report.txt'), rep.join('\n') + '\n'); fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(json, null, 1)); }

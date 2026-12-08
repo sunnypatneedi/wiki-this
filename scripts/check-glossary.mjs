@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Playwright + axe checks for the glossary map fixture.
 // Fails on horizontal overflow, contrast violations, or label overlap.
-// Usage: node scripts/check-glossary.mjs <fixture-dir> [shots-dir]
+// Usage: node scripts/check-glossary.mjs <wiki-dir> [shots-dir] [page]   (page defaults to glossary.html)
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createServer } from "node:http";
 
-const [fixtureDir, shotsDir = path.join(fixtureDir || ".", "shots")] = process.argv.slice(2);
+const [fixtureDir, shotsDir = path.join(fixtureDir || ".", "shots"), pagePath = "glossary.html"] = process.argv.slice(2);
 if (!fixtureDir) {
   console.error("usage: node scripts/check-glossary.mjs <fixture-dir> [shots-dir]");
   process.exit(1);
@@ -149,7 +149,7 @@ async function openTerm(page, id) {
 }
 
 const { server, port } = await serve(path.resolve(fixtureDir));
-const base = `http://127.0.0.1:${port}/glossary.html`;
+const base = `http://127.0.0.1:${port}/${pagePath.replace(/^\/+/, "")}`;
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || undefined,
   headless: true,
@@ -160,6 +160,16 @@ const browser = await chromium.launch({
     "--ignore-gpu-blocklist",
   ],
 });
+// Terms to open: the wiki's own first two terms (the fixture's ids were hard-coded before, so the
+// gate could not run on a real wiki).
+const [TERM_A, TERM_B] = await (async () => {
+  const pg = await browser.newPage();
+  await pg.goto(base, { waitUntil: "networkidle" });
+  const ids = await pg.evaluate(() => Object.keys((window.WIKI && window.WIKI.byId) || {}));
+  await pg.close();
+  return [ids[0] || "cache-control", ids[1] || ids[0] || "max-age"];
+})();
+
 
 const shotNames = [];
 
@@ -207,7 +217,7 @@ try {
       }
 
       // Term open
-      await openTerm(page, "cache-control");
+      await openTerm(page, TERM_A);
       const ovTerm = await overflow(page);
       if (ovTerm.overflowPx > 0) failures.push(`${tag} term overflow ${ovTerm.overflowPx}px`);
       const labsTerm = await labelOverlap(page);
@@ -230,7 +240,7 @@ try {
         );
 
       // Flat fallback ?gl=0
-      await page.goto(`${base}?gl=0&term=max-age`, { waitUntil: "networkidle" });
+      await page.goto(`${base}?gl=0&term=${encodeURIComponent(TERM_B)}`, { waitUntil: "networkidle" });
       await waitIdle(page);
       const glOff = await page.evaluate(() => document.getElementById("graph")?.dataset.gl);
       if (glOff !== "off") failures.push(`${tag} expected data-gl=off for ?gl=0, got ${glOff}`);
@@ -269,11 +279,11 @@ try {
   // Six PR shots: dark map/term at 1440 and 390; light term at 1440; flat dark at 390
   const shotPlan = [
     { file: "shot-dark-map-1440.png", scheme: "dark", vp: viewports[0], url: base, term: null },
-    { file: "shot-dark-term-1440.png", scheme: "dark", vp: viewports[0], url: base, term: "cache-control" },
-    { file: "shot-dark-term-390.png", scheme: "dark", vp: viewports[1], url: base, term: "cache-control" },
-    { file: "shot-light-term-1440.png", scheme: "light", vp: viewports[0], url: base, term: "cache-control" },
+    { file: "shot-dark-term-1440.png", scheme: "dark", vp: viewports[0], url: base, term: TERM_A },
+    { file: "shot-dark-term-390.png", scheme: "dark", vp: viewports[1], url: base, term: TERM_A },
+    { file: "shot-light-term-1440.png", scheme: "light", vp: viewports[0], url: base, term: TERM_A },
     { file: "shot-light-map-390.png", scheme: "light", vp: viewports[1], url: base, term: null },
-    { file: "shot-dark-flat-390.png", scheme: "dark", vp: viewports[1], url: `${base}?gl=0`, term: "max-age" },
+    { file: "shot-dark-flat-390.png", scheme: "dark", vp: viewports[1], url: `${base}?gl=0`, term: TERM_B },
   ];
   for (const s of shotPlan) {
     const context = await browser.newContext({

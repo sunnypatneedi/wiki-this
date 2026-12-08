@@ -1,3 +1,11 @@
+// Text-capable families only, with their Fontsource ids for self-hosting. check-wiki enforces this list.
+export const FAMILIES = [
+  { f: 'Geist', id: 'geist' },
+  { f: 'Inter', id: 'inter' },
+  { f: 'IBM Plex Sans', id: 'ibm-plex-sans' },
+  { f: 'Hanken Grotesk', id: 'hanken-grotesk' },
+  { f: 'Space Grotesk', id: 'space-grotesk' },
+];
 export function oklchToHex(L, C, H) {
   const h = H * Math.PI / 180, a = C * Math.cos(h), b = C * Math.sin(h);
   const l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;

@@ -136,8 +136,8 @@ feedback. `progress` reads progress without presenting another activity. The CLI
 stateless, takes no command-line arguments, makes no network calls and does not save
 progress files itself. Invalid input emits a JSON error on stderr and exits nonzero.
 
-See [the headless protocol and agent instructions](references/learning.md#headless-host-protocol)
-for complete request shapes, retry behavior and checkpoint handling. This is a local
+The CLI's validation errors describe request shapes. A tutoring host must wait for the
+learner's own answer, use `help` for hints, and describe competence as unknown or provisional. This is a local
 integration entry point; it does not install or register a skill in an agent product.
 
 ### Keeping progress
@@ -194,8 +194,10 @@ node scripts/serve-connected-learning.mjs --offline-sources
 
 The default uses approved public live source checks, which can fail or time out.
 `--port 4179` selects a port; `--port 0` lets the system assign one. Use one server command
-at a time. See [connected host integration](references/connected-learning.md) for the
-request boundary, streaming, retries, cancellation and production host responsibilities.
+at a time. `scripts/check-connected-browser.mjs` tests the request boundary, retries,
+cancellation and source windows. A deployed host needs a real authenticated identity and
+permission adapter: a client posting a level or identity never establishes trusted competence
+or permission.
 
 ## Privacy
 

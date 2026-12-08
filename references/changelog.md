@@ -1,5 +1,16 @@
 # wiki-this changelog
 
+## 1.4.0
+- Rules a script can decide moved out of SKILL.md into `scripts/check-wiki.mjs` (privacy, named
+  links, lesson header and footer, five-step fallback, glossary shape, data model, explicit
+  merges, looks, type scale, network, storage), with a mutation test per rule.
+- `shot.mjs` exits non-zero on its pass bar, sees buttons wired with addEventListener, and fails
+  on content wider than the screen. `check-glossary.mjs` opens the wiki's own terms.
+- `crosscheck.mjs` runs the optional Wikipedia/Grokipedia name lookup.
+- SKILL.md is now under 1 KB; the spec, learning and connected-learning reference docs
+  are removed after a blinded ablation showed no gain from them. `check-repo.mjs` keeps
+  versions, doc paths and links honest and caps SKILL.md size.
+
 ## 1.3.1
 - Generated lesson pages open with a Free lesson label and a note that more lessons on the
   topic will need a paid plan, coming soon. No billing, Stripe, spend endpoint or network
