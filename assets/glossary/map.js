@@ -537,8 +537,15 @@
 
   // ---------- frame ----------
   let dot = 0.8, fieldAt = 0, last = performance.now(), amb = 0, pulseFrom = 0, nextPulse = 0, idlePulse = null, proj = [];
+  // The map only draws while it is on screen. Scrolled past (reading the A to Z list
+  // or the term cards) the loop stops and costs nothing; it picks up again, with the
+  // same drift and link lights, as soon as any of the stage comes back into view.
+  let onScreen = true, raf = 0;
+  const kick = () => { dirty = true; if (!raf) raf = requestAnimationFrame(frame); };
   function frame(now) {
-    requestAnimationFrame(frame);
+    raf = 0;
+    if (!onScreen) return;
+    raf = requestAnimationFrame(frame);
     if (stage.offsetParent === null || document.hidden) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const t = tNow();
@@ -806,5 +813,9 @@
   if (reduce) { cam.yaw = YAW0; cam.pitch = PITCH0; }
   wireInput();
   wire();
-  requestAnimationFrame(frame);
+  new IntersectionObserver((es) => {
+    onScreen = es[es.length - 1].isIntersecting;
+    if (onScreen) { last = performance.now(); kick(); }
+  }, { rootMargin: "120px 0px" }).observe(stage);
+  kick();
 })();
