@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Topic</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+button{-webkit-tap-highlight-color:transparent}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: {{t.bg}}; color: {{t.label}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 0"><a href="Tonight.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: {{t.label}}; background: {{t.glassBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><a href="Receipts.dc.html" style="height: 44px; display: flex; align-items: center; text-decoration: none"><span style="height: 30px; display: flex; align-items: center; gap: 5px; padding: 0 12px; border-radius: 15px; background: {{t.greenBg}}; color: {{t.green}}; font-size: 13px; font-weight: 600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Verified</span></a></div>
+<div style="flex: 1; min-height: 0; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h1 style="margin: 0; font-size: 28px; line-height: 1.16; font-weight: 700; letter-spacing: -0.025em">Why do mushrooms appear after rain?</h1>
+    <span style="font-size: 15px; color: {{t.sec}}">12 min · 5 big ideas</span>
+  </div>
+  <div role="group" aria-label="Reading level" style="display: flex; gap: 2px; padding: 2px; border-radius: 11px; background: {{t.fill}}">
+    <sc-for list="{{lenses}}" as="l" hint-placeholder-count="2"><button type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="{{l.style}}">{{l.label}}</button></sc-for>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 20px; font-weight: 600; letter-spacing: -0.015em">Big Ideas</span>
+    <div style="background: {{t.surface}}; border-radius: 20px; overflow: hidden; box-shadow: {{t.shadow}}">
+      <sc-for list="{{ideas}}" as="i" hint-placeholder-count="5">
+        <a href="{{i.href}}" style="min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 16px; text-decoration: none; box-shadow: inset 0 -0.5px 0 {{i.line}}">
+          <span style="{{i.badge}}">{{i.n}}</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em">{{i.title}}</span><span style="font-size: 13px; color: {{t.sec}}">{{i.sub}}</span></span>
+          <span style="font-size: 13px; color: {{t.sec}}">{{i.kind}}</span>
+          <span style="color: {{t.sec}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 20px; font-weight: 600; letter-spacing: -0.015em">Go Deeper</span>
+    <div style="background: {{t.surface}}; border-radius: 20px; overflow: hidden; box-shadow: {{t.shadow}}">
+      <a href="Building.dc.html" style="min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 16px; text-decoration: none"><span style="flex: 1; font-size: 16px; letter-spacing: -0.01em">Why do some mushrooms glow?</span><span style="color: {{t.sec}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a>
+      <div style="height: 0.5px; background: {{t.sep}}; margin-left: 16px"></div>
+      <a href="Building.dc.html" style="min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 16px; text-decoration: none"><span style="flex: 1; font-size: 16px; letter-spacing: -0.01em">Are fungi closer to animals or plants?</span><span style="color: {{t.sec}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a>
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  theme() {
+    const d = !!this.props.dark;
+    return d ? { bg: '#000000', surface: '#1C1C1E', fill: '#2C2C2E', segOn: '#636366', label: '#F5F5F7', sec: '#A1A1A6', sep: '#38383A', btn: '#F5F5F7', btnText: '#000000', green: '#30D158', greenBg: 'rgba(48,209,88,0.16)', amber: '#FFB340', amberFill: '#FFB340', amberBg: 'rgba(255,179,64,0.16)', glass: 'rgba(28,28,30,0.78)', glassBtn: 'rgba(255,255,255,0.10)', shadow: 'none', swOff: '#39393D', ring: 'rgba(255,255,255,0.10)' }
+      : { bg: '#F5F5F7', surface: '#FFFFFF', fill: '#E8E8ED', segOn: '#FFFFFF', label: '#1D1D1F', sec: '#636366', sep: '#D2D2D7', btn: '#1D1D1F', btnText: '#FFFFFF', green: '#1A7F37', greenBg: 'rgba(26,127,55,0.10)', amber: '#A35400', amberFill: '#F5A524', amberBg: 'rgba(245,165,36,0.16)', glass: 'rgba(255,255,255,0.78)', glassBtn: 'rgba(0,0,0,0.05)', shadow: '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.06)', swOff: '#E9E9EB', ring: 'rgba(0,0,0,0.06)' };
+  }
+  seg(on, t) { return 'flex: 1; min-height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: ' + (on ? 600 : 500) + '; letter-spacing: -0.01em; cursor: pointer; color: ' + t.label + '; background: ' + (on ? t.segOn : 'transparent') + '; box-shadow: ' + (on ? '0 1px 4px rgba(0,0,0,0.14)' : 'none'); }
+  sw(on, t) { return { track: 'flex: none; width: 51px; height: 31px; border-radius: 16px; padding: 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#34C759' : t.swOff), knob: 'width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2)' }; }
+  chk(on, t) { return 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + t.green : 'border: 1.5px solid ' + t.sep); }
+  constructor(p) { super(p); this.state = { lens: 'kid' }; }
+  renderVals() {
+    const t = this.theme();
+    const kid = this.state.lens === 'kid';
+    const lenses = [['kid', 'For Maya'], ['adult', 'For You']].map(([id, label]) => {
+      const on = this.state.lens === id;
+      return { label, on: on ? 'true' : 'false', style: this.seg(on, t), pick: () => this.setState({ lens: id }) };
+    });
+    const raw = [
+      ['Film.dc.html', 'Film', 'A mushroom is only the fruit', 'Like an apple on a hidden tree', 'The fruiting body of a larger organism'],
+      ['Play.dc.html', 'Play', 'The fungus is a web underground', 'Threads thinner than a hair', 'Mycelium: networks of hyphae'],
+      ['Receipts.dc.html', 'Read', 'Rain fills it with water', 'It puffs up like a balloon', 'Growth is mostly cell expansion'],
+      ['Mission.dc.html', 'Try', 'Spores help it travel', 'Dust that blows to new places', 'Spores spread by wind and animals'],
+      ['TeachBack.dc.html', 'Teach', 'Fungi recycle the forest', 'They turn old logs into soil', 'Decomposers return nutrients']
+    ];
+    const ideas = raw.map(([href, kind, title, k, a], n) => ({ href, kind, title, n: n + 1, sub: kid ? k : a,
+      line: n === raw.length - 1 ? 'transparent' : t.sep,
+      badge: 'flex: none; width: 28px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; ' + (n === 0 ? 'background: ' + t.amberFill + '; color: #000000' : 'background: ' + t.fill + '; color: ' + t.label) }));
+    return { t, lenses, ideas };
+  }
+}
+</script>
+</body>
+</html>

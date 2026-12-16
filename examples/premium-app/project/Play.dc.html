@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Play</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+button{-webkit-tap-highlight-color:transparent}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: {{t.bg}}; color: {{t.label}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 0"><a href="Film.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: {{t.label}}; background: {{t.glassBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><span style="width: 44px"></span></div>
+<div style="flex: 1; min-height: 0; padding: 4px 20px 0; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: {{t.sec}}">Big idea 2 of 5</span><h1 style="margin: 0; font-size: 28px; line-height: 1.16; font-weight: 700; letter-spacing: -0.025em">Grow the hidden web</h1></div>
+  <div style="position: relative; height: 270px; flex: none; border-radius: 24px; overflow: hidden; background: #120E09">
+    <div style="position: absolute; left: 0; right: 0; top: 0; height: 96px; background: #101727"></div>
+    <sc-for list="{{drops}}" as="d" hint-placeholder-count="0"><span style="{{d}}"></span></sc-for>
+    <div style="position: absolute; left: 0; right: 0; top: 94px; height: 6px; background: #26341C"></div>
+    <sc-for list="{{threads}}" as="th" hint-placeholder-count="4"><span style="{{th}}"></span></sc-for>
+    <sc-for list="{{shrooms}}" as="m" hint-placeholder-count="1"><span style="{{m}}"><span style="width: 34px; height: 17px; border-radius: 17px 17px 3px 3px; background: #F5A524"></span><span style="width: 9px; height: 12px; border-radius: 0 0 3px 3px; background: #F2EBDD"></span></span></sc-for>
+    <span style="position: absolute; left: 12px; bottom: 12px; font-size: 13px; font-weight: 600; color: #F5F5F7; background: rgba(0,0,0,0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 999px; padding: 6px 11px; font-variant-numeric: tabular-nums">{{count}}</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em">Rain</span>
+    <div role="group" aria-label="Rain" style="display: flex; gap: 2px; padding: 2px; border-radius: 11px; background: {{t.fill}}"><sc-for list="{{rainOpts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em">Time underground</span>
+    <div role="group" aria-label="Time underground" style="display: flex; gap: 2px; padding: 2px; border-radius: 11px; background: {{t.fill}}"><sc-for list="{{dayOpts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for></div>
+  </div>
+  <p style="margin: 0; font-size: 15px; line-height: 1.45; color: {{t.sec}}; min-height: 44px">{{say}}</p>
+</div>
+<div style="flex: none; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 10px"><a href="Receipts.dc.html" style="height: 52px; flex: none; border-radius: 26px; background: {{t.btn}}; color: {{t.btnText}}; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Next Idea</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  theme() {
+    const d = !!this.props.dark;
+    return d ? { bg: '#000000', surface: '#1C1C1E', fill: '#2C2C2E', segOn: '#636366', label: '#F5F5F7', sec: '#A1A1A6', sep: '#38383A', btn: '#F5F5F7', btnText: '#000000', green: '#30D158', greenBg: 'rgba(48,209,88,0.16)', amber: '#FFB340', amberFill: '#FFB340', amberBg: 'rgba(255,179,64,0.16)', glass: 'rgba(28,28,30,0.78)', glassBtn: 'rgba(255,255,255,0.10)', shadow: 'none', swOff: '#39393D', ring: 'rgba(255,255,255,0.10)' }
+      : { bg: '#F5F5F7', surface: '#FFFFFF', fill: '#E8E8ED', segOn: '#FFFFFF', label: '#1D1D1F', sec: '#636366', sep: '#D2D2D7', btn: '#1D1D1F', btnText: '#FFFFFF', green: '#1A7F37', greenBg: 'rgba(26,127,55,0.10)', amber: '#A35400', amberFill: '#F5A524', amberBg: 'rgba(245,165,36,0.16)', glass: 'rgba(255,255,255,0.78)', glassBtn: 'rgba(0,0,0,0.05)', shadow: '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.06)', swOff: '#E9E9EB', ring: 'rgba(0,0,0,0.06)' };
+  }
+  seg(on, t) { return 'flex: 1; min-height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: ' + (on ? 600 : 500) + '; letter-spacing: -0.01em; cursor: pointer; color: ' + t.label + '; background: ' + (on ? t.segOn : 'transparent') + '; box-shadow: ' + (on ? '0 1px 4px rgba(0,0,0,0.14)' : 'none'); }
+  sw(on, t) { return { track: 'flex: none; width: 51px; height: 31px; border-radius: 16px; padding: 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#34C759' : t.swOff), knob: 'width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2)' }; }
+  chk(on, t) { return 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + t.green : 'border: 1.5px solid ' + t.sep); }
+  constructor(p) { super(p); this.state = { rain: 2, days: 2 }; }
+  renderVals() {
+    const t = this.theme();
+    const { rain, days } = this.state;
+    const rainOpts = ['None', 'Light', 'Heavy'].map((label, i) => ({ label, on: rain === i ? 'true' : 'false', style: this.seg(rain === i, t), pick: () => this.setState({ rain: i }) }));
+    const dayOpts = ['1 day', '1 week', '1 month'].map((label, i) => ({ label, on: days === i ? 'true' : 'false', style: this.seg(days === i, t), pick: () => this.setState({ days: i }) }));
+    const nT = [5, 10, 16][days];
+    const threads = [];
+    for (let k = 0; k < nT; k++) {
+      const ang = 12 + (156 / (nT - 1)) * k;
+      const len = [44, 100, 150][days] - (k % 3) * 16;
+      threads.push('position: absolute; left: 175px; top: 100px; height: 1.5px; border-radius: 1px; background: #5FD3B4; opacity: 0.85; transform-origin: 0 50%; width: ' + len + 'px; transform: rotate(' + ang + 'deg)');
+    }
+    const ready = days > 0;
+    const n = !ready || rain === 0 ? 0 : rain === 1 ? days : days * 2;
+    const xs = [142, 66, 244, 104, 286];
+    const shrooms = xs.slice(0, n).map((x) => 'position: absolute; top: 66px; left: ' + x + 'px; display: flex; flex-direction: column; align-items: center');
+    const drops = [];
+    for (let k = 0; k < [0, 8, 20][rain]; k++) drops.push('position: absolute; width: 1.5px; height: 10px; border-radius: 1px; background: #8FB3D9; left: ' + ((k * 53) % 330 + 10) + 'px; top: ' + ((k * 29) % 58 + 8) + 'px');
+    const say = !ready ? 'The web is still too small. Even heavy rain can’t make mushrooms yet.'
+      : rain === 0 ? 'A big web, but no water. It waits underground.'
+      : 'A grown web plus rain: buttons that were already there fill with water and appear overnight.';
+    return { t, rainOpts, dayOpts, threads, shrooms, drops, say, count: n === 1 ? '1 mushroom' : n + ' mushrooms' };
+  }
+}
+</script>
+</body>
+</html>

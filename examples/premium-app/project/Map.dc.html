@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+button{-webkit-tap-highlight-color:transparent}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: {{t.bg}}; color: {{t.label}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="flex: 1; min-height: 0; padding: 14px 20px 0; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: {{t.sec}}">Maya and you · since September</span><h1 style="margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em">Map</h1></div>
+  <div style="position: relative; height: 372px; flex: none; background: {{t.surface}}; border-radius: 28px; box-shadow: {{t.shadow}}; overflow: hidden">
+    <svg width="350" height="372" viewBox="0 0 350 372" aria-hidden="true" style="position: absolute; inset: 0">
+      <g stroke="{{t.sep}}" stroke-width="1.5" fill="none"><path d="M80 66L174 140"></path><path d="M270 92L174 140"></path><path d="M196 226L174 140"></path><path d="M270 92L196 226"></path><path d="M196 226L278 308"></path><path d="M80 66L72 196"></path><path d="M78 312L72 196"></path></g>
+      <g stroke="{{t.green}}" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round" fill="none"><path d="M80 66L174 140"></path><path d="M270 92L174 140"></path><path d="M196 226L174 140"></path><path d="M80 66L72 196"></path><path d="M78 312L72 196"></path></g>
+    </svg>
+    <sc-for list="{{nodes}}" as="n" hint-placeholder-count="7"><button type="button" onClick="{{n.pick}}" aria-pressed="{{n.on}}" style="{{n.style}}">{{n.label}}</button></sc-for>
+  </div>
+  <div style="background: {{t.surface}}; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; box-shadow: {{t.shadow}}">
+    <span style="font-size: 13px; font-weight: 600; color: {{sel.kindColor}}">{{sel.kind}}</span>
+    <span style="font-size: 20px; font-weight: 600; letter-spacing: -0.015em">{{sel.label}}</span>
+    <span style="font-size: 15px; line-height: 1.4; color: {{t.sec}}">{{sel.say}}</span>
+  </div>
+</div>
+<nav aria-label="Tabs" style="position: absolute; left: 24px; right: 24px; bottom: 26px; height: 64px; border-radius: 32px; background: {{t.glass}}; backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 0 0 0.5px {{t.ring}}, 0 10px 30px rgba(0,0,0,0.12); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px; box-sizing: border-box; gap: 2px"><a href="Tonight.dc.html" style="border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-decoration: none; font-size: 10px; font-weight: 600; letter-spacing: 0.01em; color: {{t.sec}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path></svg>Tonight</a><a href="Ask.dc.html" style="border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-decoration: none; font-size: 10px; font-weight: 600; letter-spacing: 0.01em; color: {{t.sec}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>Ask</a><a href="Map.dc.html" aria-current="page" style="border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-decoration: none; font-size: 10px; font-weight: 600; letter-spacing: 0.01em; background: {{t.fill}}; color: {{t.label}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6.5" r="2.4"></circle><circle cx="18" cy="6" r="2.4"></circle><circle cx="12" cy="18" r="2.4"></circle><path d="M7.6 8.4l3.2 7.4M16.6 8l-3.4 7.8M8.4 6.4h7.2"></path></svg>Map</a><a href="Membership.dc.html" style="border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-decoration: none; font-size: 10px; font-weight: 600; letter-spacing: 0.01em; color: {{t.sec}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c0-4 3.4-6.8 7.5-6.8s7.5 2.8 7.5 6.8"></path></svg>You</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  theme() {
+    const d = !!this.props.dark;
+    return d ? { bg: '#000000', surface: '#1C1C1E', fill: '#2C2C2E', segOn: '#636366', label: '#F5F5F7', sec: '#A1A1A6', sep: '#38383A', btn: '#F5F5F7', btnText: '#000000', green: '#30D158', greenBg: 'rgba(48,209,88,0.16)', amber: '#FFB340', amberFill: '#FFB340', amberBg: 'rgba(255,179,64,0.16)', glass: 'rgba(28,28,30,0.78)', glassBtn: 'rgba(255,255,255,0.10)', shadow: 'none', swOff: '#39393D', ring: 'rgba(255,255,255,0.10)' }
+      : { bg: '#F5F5F7', surface: '#FFFFFF', fill: '#E8E8ED', segOn: '#FFFFFF', label: '#1D1D1F', sec: '#636366', sep: '#D2D2D7', btn: '#1D1D1F', btnText: '#FFFFFF', green: '#1A7F37', greenBg: 'rgba(26,127,55,0.10)', amber: '#A35400', amberFill: '#F5A524', amberBg: 'rgba(245,165,36,0.16)', glass: 'rgba(255,255,255,0.78)', glassBtn: 'rgba(0,0,0,0.05)', shadow: '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.06)', swOff: '#E9E9EB', ring: 'rgba(0,0,0,0.06)' };
+  }
+  seg(on, t) { return 'flex: 1; min-height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: ' + (on ? 600 : 500) + '; letter-spacing: -0.01em; cursor: pointer; color: ' + t.label + '; background: ' + (on ? t.segOn : 'transparent') + '; box-shadow: ' + (on ? '0 1px 4px rgba(0,0,0,0.14)' : 'none'); }
+  sw(on, t) { return { track: 'flex: none; width: 51px; height: 31px; border-radius: 16px; padding: 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#34C759' : t.swOff), knob: 'width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2)' }; }
+  chk(on, t) { return 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + t.green : 'border: 1.5px solid ' + t.sep); }
+  constructor(p) { super(p); this.state = { pick: 'webs' }; }
+  renderVals() {
+    const t = this.theme();
+    const N = [
+      ['universe', 'The Universe', 80, 66, 'Topic · October', 'Where Maya first asked what’s between the stars.'],
+      ['truffle', 'Truffles', 270, 92, 'Topic · November', 'Pigs, dogs, and a fungus that lives under oaks.'],
+      ['mush', 'Mushrooms', 196, 226, 'Topic · Tonight', 'New tonight. Linked to truffles and to rain.', 'fresh'],
+      ['rain', 'Rain', 278, 308, 'Topic · September', 'Why clouds let go. Now it explains mushrooms too.'],
+      ['volc', 'Volcanoes', 78, 312, 'Topic · September', 'Melted rock, and the elements inside it.'],
+      ['webs', 'Webs of threads', 174, 140, 'Connection', 'Fungal threads and the cosmic web of galaxies look alike. Maya noticed it first.', 'bridge'],
+      ['stars', 'Made in stars', 72, 196, 'Connection', 'The iron in lava was made inside stars.', 'bridge']
+    ];
+    const nodes = N.map(([id, label, x, y, kind, say, k]) => {
+      const on = this.state.pick === id;
+      const base = 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; transform: translate(-50%, -50%); height: 36px; white-space: nowrap; border-radius: 18px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; ';
+      const look = k === 'bridge' ? 'background: ' + (on ? t.green : t.surface) + '; color: ' + (on ? (t.bg === '#000000' ? '#000000' : '#FFFFFF') : t.green) + '; border: 1.5px dashed ' + t.green
+        : k === 'fresh' ? 'background: ' + t.amberFill + '; color: #000000; border: 0; box-shadow: 0 0 0 5px ' + t.amberBg + (on ? ', 0 0 0 2px ' + t.label : '')
+        : 'background: ' + (on ? t.label : t.fill) + '; color: ' + (on ? t.surface : t.label) + '; border: 0';
+      return { label, on: on ? 'true' : 'false', style: base + look, pick: () => this.setState({ pick: id }) };
+    });
+    const s = N.find((n) => n[0] === this.state.pick);
+    return { t, nodes, sel: { label: s[1], kind: s[4], say: s[5], kindColor: s[6] === 'bridge' ? t.green : t.sec } };
+  }
+}
+</script>
+</body>
+</html>

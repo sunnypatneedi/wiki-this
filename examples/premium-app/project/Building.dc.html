@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building your topic</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+button{-webkit-tap-highlight-color:transparent}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: {{t.bg}}; color: {{t.label}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 0"><a href="Ask.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: {{t.label}}; background: {{t.glassBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><span style="width: 44px"></span></div>
+<div style="flex: 1; min-height: 0; padding: 4px 20px 0; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: {{t.sec}}">For Maya, age 8</span>
+    <h1 style="margin: 0; font-size: 28px; line-height: 1.16; font-weight: 700; letter-spacing: -0.025em">Why do mushrooms appear after rain?</h1>
+    <span style="font-size: 15px; color: {{t.sec}}">Built and checked while you wait.</span>
+  </div>
+  <div style="background: {{t.surface}}; border-radius: 20px; overflow: hidden; box-shadow: {{t.shadow}}">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+      <div style="min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-shadow: inset 0 -0.5px 0 {{s.line}}">
+        <span style="{{s.dot}}"><sc-if value="{{s.done}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em">{{s.title}}</span><span style="font-size: 13px; color: {{t.sec}}">{{s.sub}}</span></span>
+        <span style="font-size: 15px; color: {{s.valColor}}; font-variant-numeric: tabular-nums">{{s.val}}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; color: {{t.sec}}; padding-left: 16px">ONLY YOU SEE THESE</span>
+    <div style="background: {{t.surface}}; border-radius: 20px; overflow: hidden; box-shadow: {{t.shadow}}">
+      <sc-for list="{{prefs}}" as="p" hint-placeholder-count="2">
+        <button type="button" onClick="{{p.flip}}" aria-pressed="{{p.on}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border: 0; background: transparent; font: inherit; font-size: 16px; letter-spacing: -0.01em; color: {{t.label}}; text-align: left; cursor: pointer; box-shadow: inset 0 -0.5px 0 {{p.line}}"><span style="flex: 1">{{p.label}}</span><span style="{{p.sw.track}}"><span style="{{p.sw.knob}}"></span></span></button>
+      </sc-for>
+    </div>
+  </div>
+</div>
+<div style="flex: none; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 10px"><a href="Together.dc.html" style="height: 52px; flex: none; border-radius: 26px; background: {{t.btn}}; color: {{t.btnText}}; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Read Your Brief</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  theme() {
+    const d = !!this.props.dark;
+    return d ? { bg: '#000000', surface: '#1C1C1E', fill: '#2C2C2E', segOn: '#636366', label: '#F5F5F7', sec: '#A1A1A6', sep: '#38383A', btn: '#F5F5F7', btnText: '#000000', green: '#30D158', greenBg: 'rgba(48,209,88,0.16)', amber: '#FFB340', amberFill: '#FFB340', amberBg: 'rgba(255,179,64,0.16)', glass: 'rgba(28,28,30,0.78)', glassBtn: 'rgba(255,255,255,0.10)', shadow: 'none', swOff: '#39393D', ring: 'rgba(255,255,255,0.10)' }
+      : { bg: '#F5F5F7', surface: '#FFFFFF', fill: '#E8E8ED', segOn: '#FFFFFF', label: '#1D1D1F', sec: '#636366', sep: '#D2D2D7', btn: '#1D1D1F', btnText: '#FFFFFF', green: '#1A7F37', greenBg: 'rgba(26,127,55,0.10)', amber: '#A35400', amberFill: '#F5A524', amberBg: 'rgba(245,165,36,0.16)', glass: 'rgba(255,255,255,0.78)', glassBtn: 'rgba(0,0,0,0.05)', shadow: '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.06)', swOff: '#E9E9EB', ring: 'rgba(0,0,0,0.06)' };
+  }
+  seg(on, t) { return 'flex: 1; min-height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: ' + (on ? 600 : 500) + '; letter-spacing: -0.01em; cursor: pointer; color: ' + t.label + '; background: ' + (on ? t.segOn : 'transparent') + '; box-shadow: ' + (on ? '0 1px 4px rgba(0,0,0,0.14)' : 'none'); }
+  sw(on, t) { return { track: 'flex: none; width: 51px; height: 31px; border-radius: 16px; padding: 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#34C759' : t.swOff), knob: 'width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2)' }; }
+  chk(on, t) { return 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + t.green : 'border: 1.5px solid ' + t.sep); }
+  constructor(p) { super(p); this.state = { short: true, truffle: true }; }
+  renderVals() {
+    const t = this.theme();
+    const rows = [
+      ['done', 'Sources', 'Field guides and research', '14'],
+      ['done', 'Big ideas', 'Five, written for age 8', 'Done'],
+      ['done', 'Fact check', 'Two sources per sentence', '41 of 41'],
+      ['done', 'Bias review', 'Softened one overclaim', '1 edit'],
+      ['now', 'Age and safety', 'Adding do-not-eat notes', 'Working'],
+      ['todo', 'Film and simulation', 'Starts after safety', 'Waiting']
+    ];
+    const steps = rows.map(([k, title, sub, val], i) => ({ title, sub, val, done: k === 'done',
+      line: i === rows.length - 1 ? 'transparent' : t.sep,
+      valColor: k === 'done' ? t.sec : k === 'now' ? t.amber : t.sec,
+      dot: k === 'done' ? this.chk(true, t) : k === 'now' ? 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; border: 2.5px solid ' + t.amberFill + '; border-right-color: transparent' : this.chk(false, t) }));
+    const prefs = [['short', 'Keep the rotting-log part short'], ['truffle', 'Connect it to truffles']].map(([id, label], i) => {
+      const on = !!this.state[id];
+      return { label, on: on ? 'true' : 'false', sw: this.sw(on, t), line: i === 1 ? 'transparent' : t.sep, flip: () => this.setState({ [id]: !on }) };
+    });
+    return { t, steps, prefs };
+  }
+}
+</script>
+</body>
+</html>
