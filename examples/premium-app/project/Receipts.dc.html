@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Receipts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+button{-webkit-tap-highlight-color:transparent}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: {{t.bg}}; color: {{t.label}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 0"><a href="Play.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: {{t.label}}; background: {{t.glassBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><span style="width: 44px"></span></div>
+<div style="padding: 4px 20px 0; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: {{t.sec}}">Big idea 3 · Tap any sentence</span><h1 style="margin: 0; font-size: 28px; line-height: 1.16; font-weight: 700; letter-spacing: -0.025em">Rain fills it with water</h1></div>
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <sc-for list="{{lines}}" as="l" hint-placeholder-count="3"><button type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="{{l.style}}">{{l.text}}</button></sc-for>
+  </div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: {{t.surface}}; border-radius: 32px 32px 0 0; box-shadow: 0 -0.5px 0 {{t.ring}}, 0 -10px 40px rgba(0,0,0,0.10); padding: 8px 20px 34px; display: flex; flex-direction: column; gap: 14px">
+  <span style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: {{t.sep}}"></span>
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <span style="font-size: 20px; font-weight: 600; letter-spacing: -0.015em">Receipts</span>
+    <span style="font-size: 13px; font-weight: 600; color: {{sel.pillText}}; background: {{sel.pillBg}}; border-radius: 999px; padding: 6px 11px">{{sel.status}}</span>
+  </div>
+  <span style="font-size: 17px; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em">“{{sel.text}}”</span>
+  <div style="background: {{t.bg}}; border-radius: 16px; overflow: hidden">
+    <sc-for list="{{sel.sources}}" as="s" hint-placeholder-count="2">
+      <div style="display: flex; gap: 12px; padding: 12px 14px; box-shadow: inset 0 -0.5px 0 {{s.line}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px; color: {{t.sec}}"><path d="M6 3h8.5L19 7.5V21H6z"></path><path d="M9.5 12h6M9.5 16h6"></path></svg>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em">{{s.t}}</span><span style="font-size: 13px; line-height: 1.35; color: {{t.sec}}">{{s.d}}</span></span>
+      </div>
+    </sc-for>
+  </div>
+  <span style="font-size: 13px; line-height: 1.4; color: {{t.sec}}">{{sel.note}}</span>
+  <div style="display: flex; gap: 10px">
+    <a href="Together.dc.html" style="flex: 1; height: 50px; border-radius: 25px; background: {{t.btn}}; color: {{t.btnText}}; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Done</a>
+    <button type="button" onClick="{{report}}" style="height: 50px; padding: 0 18px; border-radius: 25px; border: 0; cursor: pointer; background: {{t.fill}}; color: {{t.label}}; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">{{reportLabel}}</button>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  theme() {
+    const d = !!this.props.dark;
+    return d ? { bg: '#000000', surface: '#1C1C1E', fill: '#2C2C2E', segOn: '#636366', label: '#F5F5F7', sec: '#A1A1A6', sep: '#38383A', btn: '#F5F5F7', btnText: '#000000', green: '#30D158', greenBg: 'rgba(48,209,88,0.16)', amber: '#FFB340', amberFill: '#FFB340', amberBg: 'rgba(255,179,64,0.16)', glass: 'rgba(28,28,30,0.78)', glassBtn: 'rgba(255,255,255,0.10)', shadow: 'none', swOff: '#39393D', ring: 'rgba(255,255,255,0.10)' }
+      : { bg: '#F5F5F7', surface: '#FFFFFF', fill: '#E8E8ED', segOn: '#FFFFFF', label: '#1D1D1F', sec: '#636366', sep: '#D2D2D7', btn: '#1D1D1F', btnText: '#FFFFFF', green: '#1A7F37', greenBg: 'rgba(26,127,55,0.10)', amber: '#A35400', amberFill: '#F5A524', amberBg: 'rgba(245,165,36,0.16)', glass: 'rgba(255,255,255,0.78)', glassBtn: 'rgba(0,0,0,0.05)', shadow: '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.06)', swOff: '#E9E9EB', ring: 'rgba(0,0,0,0.06)' };
+  }
+  seg(on, t) { return 'flex: 1; min-height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: ' + (on ? 600 : 500) + '; letter-spacing: -0.01em; cursor: pointer; color: ' + t.label + '; background: ' + (on ? t.segOn : 'transparent') + '; box-shadow: ' + (on ? '0 1px 4px rgba(0,0,0,0.14)' : 'none'); }
+  sw(on, t) { return { track: 'flex: none; width: 51px; height: 31px; border-radius: 16px; padding: 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#34C759' : t.swOff), knob: 'width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2)' }; }
+  chk(on, t) { return 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + t.green : 'border: 1.5px solid ' + t.sep); }
+  constructor(p) { super(p); this.state = { pick: 1, reported: false }; }
+  renderVals() {
+    const t = this.theme();
+    const data = [
+      { text: 'Before rain, tiny mushroom buttons are already waiting in the soil.', status: 'Sources agree', sources: [['University extension guide', 'Buttons form before the visible flush'], ['Introductory mycology textbook', 'How fruiting bodies develop']], note: 'Matched to two sources. Reviewed by a person on Dec 14.' },
+      { text: 'Rain fills their cells with water, so they grow big overnight.', status: 'Sources agree', sources: [['Introductory mycology textbook', 'Growth is mostly cells taking up water'], ['University extension guide', 'Why mushrooms appear soon after rain']], note: 'Simplified for age 8. The For You version keeps the detail.' },
+      { text: 'Some scientists think trees share food through these fungal webs.', status: 'Experts disagree', contested: true, sources: [['Karst, Jones & Hoeksema, 2023', 'Nature Ecology & Evolution: these claims are often overstated'], ['Field studies of carbon between trees', 'Evidence exists; how much is unsettled']], note: 'We write “some scientists think”, not “trees talk”.' }
+    ];
+    const lines = data.map((d, i) => {
+      const on = this.state.pick === i;
+      return { text: d.text, on: on ? 'true' : 'false', pick: () => this.setState({ pick: i, reported: false }),
+        style: 'text-align: left; border: 0; cursor: pointer; font: inherit; font-size: 17px; line-height: 1.47; letter-spacing: -0.01em; color: ' + t.label + '; padding: 6px 10px; margin: 0 -10px; border-radius: 10px; text-decoration: ' + (on ? 'none' : 'underline') + '; text-decoration-color: ' + t.sep + '; text-underline-offset: 4px; background: ' + (on ? (d.contested ? t.amberBg : t.greenBg) : 'transparent') };
+    });
+    const d = data[this.state.pick];
+    const sel = { ...d, sources: d.sources.map(([tt, dd], i) => ({ t: tt, d: dd, line: i === 0 ? t.sep : 'transparent' })),
+      pillBg: d.contested ? t.amberBg : t.greenBg, pillText: d.contested ? t.amber : t.green };
+    const r = this.state.reported;
+    return { t, lines, sel, report: () => this.setState({ reported: true }), reportLabel: r ? 'Sent' : 'Report' };
+  }
+}
+</script>
+</body>
+</html>

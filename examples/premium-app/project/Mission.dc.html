@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make a spore print</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+button{-webkit-tap-highlight-color:transparent}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: {{t.bg}}; color: {{t.label}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 0"><a href="TeachBack.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: {{t.label}}; background: {{t.glassBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><span style="width: 44px"></span></div>
+<div style="flex: 1; min-height: 0; padding: 4px 20px 0; display: flex; flex-direction: column; gap: 16px">
+  <div style="border-radius: 24px; overflow: hidden; flex: none"><svg width="350" height="168" viewBox="0 0 350 168" aria-hidden="true" style="display: block">
+  <rect width="350" height="168" fill="#1A1A1C"></rect>
+  <rect x="175" width="175" height="168" fill="#F2EEE6"></rect>
+  <circle cx="175" cy="84" r="62" fill="#F2EEE6"></circle>
+  <path d="M175 22a62 62 0 0 1 0 124z" fill="#1A1A1C"></path>
+  <g stroke="#6B4A2A" stroke-width="1" opacity="0.8"><path d="M175 84L235 84"></path><path d="M175 84L233 100"></path><path d="M175 84L227 114"></path><path d="M175 84L217 126"></path><path d="M175 84L205 136"></path><path d="M175 84L191 142"></path><path d="M175 84L175 144"></path><path d="M175 84L159 142"></path><path d="M175 84L145 136"></path><path d="M175 84L133 126"></path><path d="M175 84L123 114"></path><path d="M175 84L117 100"></path><path d="M175 84L115 84"></path><path d="M175 84L117 68"></path><path d="M175 84L123 54"></path><path d="M175 84L133 42"></path><path d="M175 84L145 32"></path><path d="M175 84L159 26"></path><path d="M175 84L175 24"></path><path d="M175 84L191 26"></path><path d="M175 84L205 32"></path><path d="M175 84L217 42"></path><path d="M175 84L227 54"></path><path d="M175 84L233 68"></path></g>
+  <circle cx="175" cy="84" r="9" fill="#C9B79C"></circle>
+</svg></div>
+  <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: {{t.sec}}">Big idea 4 · Try it tonight</span><h1 style="margin: 0; font-size: 28px; line-height: 1.16; font-weight: 700; letter-spacing: -0.025em">Make a spore print</h1><span style="font-size: 15px; line-height: 1.4; color: {{t.sec}}">Use a mushroom from the store, not one from outside.</span></div>
+  <div style="background: {{t.surface}}; border-radius: 20px; overflow: hidden; box-shadow: {{t.shadow}}">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+      <button type="button" onClick="{{s.flip}}" aria-pressed="{{s.onStr}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border: 0; background: transparent; font: inherit; font-size: 16px; letter-spacing: -0.01em; text-align: left; cursor: pointer; color: {{s.color}}; box-shadow: inset 0 -0.5px 0 {{t.sep}}">
+        <span style="{{s.dot}}"><sc-if value="{{s.on}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>{{s.t}}
+      </button>
+    </sc-for>
+    <button type="button" onClick="{{flipRemind}}" aria-pressed="{{remindStr}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border: 0; background: transparent; font: inherit; font-size: 16px; letter-spacing: -0.01em; text-align: left; cursor: pointer; color: {{t.label}}"><span style="flex: 1">Remind us at 7:30 AM</span><span style="{{sw.track}}"><span style="{{sw.knob}}"></span></span></button>
+  </div>
+</div>
+<div style="flex: none; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 10px"><a href="Done.dc.html" style="height: 52px; flex: none; border-radius: 26px; background: {{t.btn}}; color: {{t.btnText}}; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">{{cta}}</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  theme() {
+    const d = !!this.props.dark;
+    return d ? { bg: '#000000', surface: '#1C1C1E', fill: '#2C2C2E', segOn: '#636366', label: '#F5F5F7', sec: '#A1A1A6', sep: '#38383A', btn: '#F5F5F7', btnText: '#000000', green: '#30D158', greenBg: 'rgba(48,209,88,0.16)', amber: '#FFB340', amberFill: '#FFB340', amberBg: 'rgba(255,179,64,0.16)', glass: 'rgba(28,28,30,0.78)', glassBtn: 'rgba(255,255,255,0.10)', shadow: 'none', swOff: '#39393D', ring: 'rgba(255,255,255,0.10)' }
+      : { bg: '#F5F5F7', surface: '#FFFFFF', fill: '#E8E8ED', segOn: '#FFFFFF', label: '#1D1D1F', sec: '#636366', sep: '#D2D2D7', btn: '#1D1D1F', btnText: '#FFFFFF', green: '#1A7F37', greenBg: 'rgba(26,127,55,0.10)', amber: '#A35400', amberFill: '#F5A524', amberBg: 'rgba(245,165,36,0.16)', glass: 'rgba(255,255,255,0.78)', glassBtn: 'rgba(0,0,0,0.05)', shadow: '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.06)', swOff: '#E9E9EB', ring: 'rgba(0,0,0,0.06)' };
+  }
+  seg(on, t) { return 'flex: 1; min-height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: ' + (on ? 600 : 500) + '; letter-spacing: -0.01em; cursor: pointer; color: ' + t.label + '; background: ' + (on ? t.segOn : 'transparent') + '; box-shadow: ' + (on ? '0 1px 4px rgba(0,0,0,0.14)' : 'none'); }
+  sw(on, t) { return { track: 'flex: none; width: 51px; height: 31px; border-radius: 16px; padding: 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#34C759' : t.swOff), knob: 'width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2)' }; }
+  chk(on, t) { return 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + t.green : 'border: 1.5px solid ' + t.sep); }
+  constructor(p) { super(p); this.state = { done: { 0: true }, remind: true }; }
+  renderVals() {
+    const t = this.theme();
+    const list = ['Pull the stem off the mushroom', 'Set the cap on paper, gills down', 'Cover it with a bowl', 'Wash hands and wait overnight'];
+    const steps = list.map((tt, i) => {
+      const on = !!this.state.done[i];
+      return { t: tt, on, onStr: on ? 'true' : 'false', dot: this.chk(on, t), color: on ? t.sec : t.label, flip: () => this.setState({ done: { ...this.state.done, [i]: !on } }) };
+    });
+    const n = steps.filter((s) => s.on).length;
+    const r = this.state.remind;
+    return { t, steps, sw: this.sw(r, t), remindStr: r ? 'true' : 'false', flipRemind: () => this.setState({ remind: !r }), cta: n === 4 ? 'All Set' : 'Finish Later' };
+  }
+}
+</script>
+</body>
+</html>

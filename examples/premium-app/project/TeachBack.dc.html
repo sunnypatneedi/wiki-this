@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teach it back</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+button{-webkit-tap-highlight-color:transparent}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: {{t.bg}}; color: {{t.label}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 0"><a href="Topic.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: {{t.label}}; background: {{t.glassBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><div role="group" aria-label="View" style="width: 210px; display: flex; gap: 2px; padding: 2px; border-radius: 11px; background: {{t.fill}}"><sc-for list="{{tabs}}" as="v" hint-placeholder-count="2"><button type="button" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="{{v.style}}">{{v.label}}</button></sc-for></div><span style="width: 44px"></span></div>
+<div style="flex: 1; min-height: 0; padding: 4px 20px 0; display: flex; flex-direction: column; gap: 16px">
+  <sc-if value="{{kid}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 28px; line-height: 1.16; font-weight: 700; letter-spacing: -0.025em">Teach it back</h1><span style="font-size: 15px; color: {{t.sec}}">Draw it, then explain it in your own words.</span></div>
+      <div style="background: {{t.surface}}; border-radius: 24px; overflow: hidden; box-shadow: {{t.shadow}}; position: relative">
+        <svg width="350" height="250" viewBox="0 0 350 250" role="img" aria-label="Maya's drawing: a mushroom above the ground with long threads below it" style="display: block">
+  <path d="M14 118C80 110 140 124 200 114S300 120 336 114" fill="none" stroke="#7A9A5A" stroke-width="3.5" stroke-linecap="round"></path>
+  <path d="M118 108C116 56 146 38 174 38C208 38 232 62 228 108Z" fill="#F5A524" stroke="#B86E10" stroke-width="2.5" stroke-linejoin="round"></path>
+  <path d="M162 108l-3 12M190 108l3 12" stroke="#B86E10" stroke-width="2.5" stroke-linecap="round"></path>
+  <g fill="none" stroke="#34A385" stroke-width="2.5" stroke-linecap="round"><path d="M176 122C150 156 92 166 52 212"></path><path d="M176 122C198 166 256 176 296 230"></path><path d="M176 122C174 176 168 210 178 246"></path><path d="M118 176C100 202 108 228 80 246"></path><path d="M246 184C266 192 296 188 326 174"></path></g>
+</svg>
+        <span style="position: absolute; left: 12px; top: 12px; font-size: 13px; font-weight: 600; color: {{t.amber}}; background: {{t.surface}}; border-radius: 8px; padding: 2px 6px">the apple part</span>
+        <span style="position: absolute; right: 12px; bottom: 10px; font-size: 13px; font-weight: 600; color: {{t.green}}; background: {{t.surface}}; border-radius: 8px; padding: 2px 6px">the real fungus</span>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: flex-start">
+        <span style="flex: none; width: 34px; height: 34px; border-radius: 17px; background: {{t.amberFill}}; color: #000000; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">M</span>
+        <span style="font-size: 16px; line-height: 1.45; letter-spacing: -0.01em; background: {{t.surface}}; border-radius: 6px 20px 20px 20px; padding: 12px 14px; box-shadow: {{t.shadow}}">“The mushroom is like an apple. The real part is under the ground and it’s really long. When it rains it pops up. And it eats old logs.”</span>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{adult}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 28px; line-height: 1.16; font-weight: 700; letter-spacing: -0.025em">What Maya explained</h1><span style="font-size: 15px; color: {{t.sec}}">In her own words, without prompting.</span></div>
+      <div style="background: {{t.surface}}; border-radius: 20px; overflow: hidden; box-shadow: {{t.shadow}}">
+        <sc-for list="{{ideas}}" as="i" hint-placeholder-count="5">
+          <div style="min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-shadow: inset 0 -0.5px 0 {{i.line}}"><span style="{{i.dot}}"><sc-if value="{{i.ok}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span><span style="font-size: 16px; letter-spacing: -0.01em; color: {{i.color}}">{{i.t}}</span></div>
+        </sc-for>
+      </div>
+      <div style="background: {{t.surface}}; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: {{t.shadow}}">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: {{t.sec}}">One gap</span>
+        <span style="font-size: 16px; line-height: 1.45; letter-spacing: -0.01em">She didn't mention spores. No need to quiz her: tonight's spore print covers it.</span>
+      </div>
+      <span style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: {{t.sec}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Her voice is processed on this iPhone and deleted tonight. Only the drawing is saved.</span>
+    </div>
+  </sc-if>
+</div>
+<div style="flex: none; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 10px"><a href="Mission.dc.html" style="height: 52px; flex: none; border-radius: 26px; background: {{t.btn}}; color: {{t.btnText}}; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Continue</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  theme() {
+    const d = !!this.props.dark;
+    return d ? { bg: '#000000', surface: '#1C1C1E', fill: '#2C2C2E', segOn: '#636366', label: '#F5F5F7', sec: '#A1A1A6', sep: '#38383A', btn: '#F5F5F7', btnText: '#000000', green: '#30D158', greenBg: 'rgba(48,209,88,0.16)', amber: '#FFB340', amberFill: '#FFB340', amberBg: 'rgba(255,179,64,0.16)', glass: 'rgba(28,28,30,0.78)', glassBtn: 'rgba(255,255,255,0.10)', shadow: 'none', swOff: '#39393D', ring: 'rgba(255,255,255,0.10)' }
+      : { bg: '#F5F5F7', surface: '#FFFFFF', fill: '#E8E8ED', segOn: '#FFFFFF', label: '#1D1D1F', sec: '#636366', sep: '#D2D2D7', btn: '#1D1D1F', btnText: '#FFFFFF', green: '#1A7F37', greenBg: 'rgba(26,127,55,0.10)', amber: '#A35400', amberFill: '#F5A524', amberBg: 'rgba(245,165,36,0.16)', glass: 'rgba(255,255,255,0.78)', glassBtn: 'rgba(0,0,0,0.05)', shadow: '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.06)', swOff: '#E9E9EB', ring: 'rgba(0,0,0,0.06)' };
+  }
+  seg(on, t) { return 'flex: 1; min-height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: ' + (on ? 600 : 500) + '; letter-spacing: -0.01em; cursor: pointer; color: ' + t.label + '; background: ' + (on ? t.segOn : 'transparent') + '; box-shadow: ' + (on ? '0 1px 4px rgba(0,0,0,0.14)' : 'none'); }
+  sw(on, t) { return { track: 'flex: none; width: 51px; height: 31px; border-radius: 16px; padding: 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#34C759' : t.swOff), knob: 'width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2)' }; }
+  chk(on, t) { return 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + t.green : 'border: 1.5px solid ' + t.sep); }
+  constructor(p) { super(p); this.state = { view: 'kid' }; }
+  renderVals() {
+    const t = this.theme();
+    const v = this.state.view;
+    const tabs = [['kid', 'Maya'], ['adult', 'You']].map(([id, label]) => ({ label, on: v === id ? 'true' : 'false', style: this.seg(v === id, t), pick: () => this.setState({ view: id }) }));
+    const raw = [['A mushroom is only the fruit', true], ['The fungus is a web underground', true], ['Rain fills it with water', true], ['Spores help it travel', false], ['Fungi recycle the forest', true]];
+    const ideas = raw.map(([tt, ok], i) => ({ t: tt, ok, dot: this.chk(ok, t), color: ok ? t.label : t.sec, line: i === raw.length - 1 ? 'transparent' : t.sep }));
+    return { t, tabs, kid: v === 'kid', adult: v === 'adult', ideas };
+  }
+}
+</script>
+</body>
+</html>

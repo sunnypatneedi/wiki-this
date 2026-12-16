@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Brief</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+button{-webkit-tap-highlight-color:transparent}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: {{t.bg}}; color: {{t.label}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 0"><a href="Tonight.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: {{t.label}}; background: {{t.glassBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a><button type="button" onClick="{{toggle}}" aria-pressed="{{playingStr}}" style="height: 44px; display: flex; align-items: center; gap: 7px; padding: 0 16px; border: 0; border-radius: 22px; background: {{t.glassBtn}}; color: {{t.label}}; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"></path></svg></sc-if><sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z"></path></svg></sc-if>{{listenLabel}}</button></div>
+<div style="flex: 1; min-height: 0; padding: 4px 20px 0; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: {{t.sec}}">For you · 2 min read</span><h1 style="margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em">Your Brief</h1></div>
+  <div style="background: {{t.surface}}; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: {{t.shadow}}">
+    <span style="font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: {{t.sec}}">The idea to land</span>
+    <span style="font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em">A mushroom is the fruit. The fungus is a hidden web underground.</span>
+  </div>
+  <div style="background: {{t.surface}}; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: {{t.shadow}}">
+    <span style="font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: {{t.sec}}">Common mix-up</span>
+    <span style="font-size: 16px; line-height: 1.45; letter-spacing: -0.01em">Kids often think mushrooms are plants. Fungi can't make food from sunlight, so they feed on dead wood instead.</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 20px; font-weight: 600; letter-spacing: -0.015em">Questions to Ask</span>
+    <div style="background: {{t.surface}}; border-radius: 20px; overflow: hidden; box-shadow: {{t.shadow}}">
+      <sc-for list="{{qs}}" as="q" hint-placeholder-count="3">
+        <button type="button" onClick="{{q.flip}}" aria-pressed="{{q.onStr}}" style="width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border: 0; background: transparent; font: inherit; color: {{t.label}}; text-align: left; cursor: pointer; box-shadow: inset 0 -0.5px 0 {{q.line}}">
+          <span style="{{q.dot}}"><sc-if value="{{q.on}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3">{{q.q}}</span><span style="font-size: 13px; color: {{t.sec}}">{{q.when}}</span></span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</div>
+<div style="flex: none; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 10px"><a href="Film.dc.html" style="height: 52px; flex: none; border-radius: 26px; background: {{t.btn}}; color: {{t.btnText}}; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Start Together</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  theme() {
+    const d = !!this.props.dark;
+    return d ? { bg: '#000000', surface: '#1C1C1E', fill: '#2C2C2E', segOn: '#636366', label: '#F5F5F7', sec: '#A1A1A6', sep: '#38383A', btn: '#F5F5F7', btnText: '#000000', green: '#30D158', greenBg: 'rgba(48,209,88,0.16)', amber: '#FFB340', amberFill: '#FFB340', amberBg: 'rgba(255,179,64,0.16)', glass: 'rgba(28,28,30,0.78)', glassBtn: 'rgba(255,255,255,0.10)', shadow: 'none', swOff: '#39393D', ring: 'rgba(255,255,255,0.10)' }
+      : { bg: '#F5F5F7', surface: '#FFFFFF', fill: '#E8E8ED', segOn: '#FFFFFF', label: '#1D1D1F', sec: '#636366', sep: '#D2D2D7', btn: '#1D1D1F', btnText: '#FFFFFF', green: '#1A7F37', greenBg: 'rgba(26,127,55,0.10)', amber: '#A35400', amberFill: '#F5A524', amberBg: 'rgba(245,165,36,0.16)', glass: 'rgba(255,255,255,0.78)', glassBtn: 'rgba(0,0,0,0.05)', shadow: '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.06)', swOff: '#E9E9EB', ring: 'rgba(0,0,0,0.06)' };
+  }
+  seg(on, t) { return 'flex: 1; min-height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: ' + (on ? 600 : 500) + '; letter-spacing: -0.01em; cursor: pointer; color: ' + t.label + '; background: ' + (on ? t.segOn : 'transparent') + '; box-shadow: ' + (on ? '0 1px 4px rgba(0,0,0,0.14)' : 'none'); }
+  sw(on, t) { return { track: 'flex: none; width: 51px; height: 31px; border-radius: 16px; padding: 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#34C759' : t.swOff), knob: 'width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2)' }; }
+  chk(on, t) { return 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + t.green : 'border: 1.5px solid ' + t.sep); }
+  constructor(p) { super(p); this.state = { asked: {}, playing: false }; }
+  renderVals() {
+    const t = this.theme();
+    const list = [['Where is the rest of the mushroom?', 'After the film'], ['What if it didn’t rain for a month?', 'After the simulation'], ['What else eats old logs?', 'Tomorrow at dinner']];
+    const qs = list.map(([q, when], i) => {
+      const on = !!this.state.asked[i];
+      return { q, when, on, onStr: on ? 'true' : 'false', dot: this.chk(on, t), line: i === list.length - 1 ? 'transparent' : t.sep, flip: () => this.setState({ asked: { ...this.state.asked, [i]: !on } }) };
+    });
+    const playing = this.state.playing;
+    return { t, qs, playing, paused: !playing, playingStr: playing ? 'true' : 'false', listenLabel: playing ? '1:42' : 'Listen', toggle: () => this.setState({ playing: !playing }) };
+  }
+}
+</script>
+</body>
+</html>

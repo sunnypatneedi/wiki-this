@@ -1,0 +1,415 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-15T22:20:00Z"
+ },
+ "title": "WikiThis 2027 \u00b7 Premium Learning App",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Welcome.dc.html": {
+   "x": 0,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "Welcome \u00b7 iOS",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "WelcomeWeb.dc.html": {
+   "x": 470,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "Welcome \u00b7 Web",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Tonight.dc.html": {
+   "x": 940,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "Tonight",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Ask.dc.html": {
+   "x": 1410,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "Look Closer",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Building.dc.html": {
+   "x": 1880,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "Building",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Topic.dc.html": {
+   "x": 2350,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "Topic",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Film.dc.html": {
+   "x": 2820,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "Film",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Play.dc.html": {
+   "x": 3290,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "Play",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Receipts.dc.html": {
+   "x": 3760,
+   "y": 1340,
+   "w": 390,
+   "h": 844,
+   "title": "Receipts",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Together.dc.html": {
+   "x": 0,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "Your Brief",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "TeachBack.dc.html": {
+   "x": 470,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "Teach It Back",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Mission.dc.html": {
+   "x": 940,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "Spore Print",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Map.dc.html": {
+   "x": 1410,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "Map",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Done.dc.html": {
+   "x": 1880,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "That's Tonight",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "Membership.dc.html": {
+   "x": 2350,
+   "y": 2760,
+   "w": 390,
+   "h": 844,
+   "title": "Membership",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkWelcome.dc.html": {
+   "x": 0,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Welcome \u00b7 iOS \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkTonight.dc.html": {
+   "x": 470,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Tonight \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkBuilding.dc.html": {
+   "x": 940,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Building \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkTopic.dc.html": {
+   "x": 1410,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Topic \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkPlay.dc.html": {
+   "x": 1880,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Play \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkReceipts.dc.html": {
+   "x": 2350,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Receipts \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkTogether.dc.html": {
+   "x": 2820,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Your Brief \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkTeachBack.dc.html": {
+   "x": 3290,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Teach It Back \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkMission.dc.html": {
+   "x": 3760,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Spore Print \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkMap.dc.html": {
+   "x": 4230,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Map \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkDone.dc.html": {
+   "x": 4700,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "That's Tonight \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "DarkMembership.dc.html": {
+   "x": 5170,
+   "y": 4180,
+   "w": 390,
+   "h": 844,
+   "title": "Membership \u00b7 Dark",
+   "is_interactive": true,
+   "radius": 48
+  }
+ },
+ "order": [
+  "Welcome.dc.html",
+  "WelcomeWeb.dc.html",
+  "Tonight.dc.html",
+  "Ask.dc.html",
+  "Building.dc.html",
+  "Topic.dc.html",
+  "Film.dc.html",
+  "Play.dc.html",
+  "Receipts.dc.html",
+  "Together.dc.html",
+  "TeachBack.dc.html",
+  "Mission.dc.html",
+  "Map.dc.html",
+  "Done.dc.html",
+  "Membership.dc.html",
+  "DarkWelcome.dc.html",
+  "DarkTonight.dc.html",
+  "DarkBuilding.dc.html",
+  "DarkTopic.dc.html",
+  "DarkPlay.dc.html",
+  "DarkReceipts.dc.html",
+  "DarkTogether.dc.html",
+  "DarkTeachBack.dc.html",
+  "DarkMission.dc.html",
+  "DarkMap.dc.html",
+  "DarkDone.dc.html",
+  "DarkMembership.dc.html"
+ ],
+ "notes": {
+  "tB": {
+   "x": 0,
+   "y": 1080,
+   "text": "Start, then the evening flow",
+   "kind": "title1",
+   "maxW": 4150
+  },
+  "tC": {
+   "x": 0,
+   "y": 2500,
+   "text": "With a kid, and after",
+   "kind": "title1",
+   "maxW": 2740
+  },
+  "tD": {
+   "x": 0,
+   "y": 3920,
+   "text": "Dark appearance",
+   "kind": "title1",
+   "maxW": 5560
+  },
+  "wWelcome": {
+   "x": 0,
+   "y": 2214,
+   "text": "One question: are you 18+? On iOS, Apple\u2019s Declared Age Range answers it. Saved once, never asked again.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wWelcomeWeb": {
+   "x": 470,
+   "y": 2214,
+   "text": "In a browser there is no gate. People start learning right away.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wTonight": {
+   "x": 940,
+   "y": 2214,
+   "text": "One planned session a night. The app has a clear end.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wAsk": {
+   "x": 1410,
+   "y": 2214,
+   "text": "Point the camera at anything. Safety comes before the answer.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wBuilding": {
+   "x": 1880,
+   "y": 2214,
+   "text": "You watch the topic get sourced, fact-checked and reviewed for bias.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wTopic": {
+   "x": 2350,
+   "y": 2214,
+   "text": "Five big ideas first. One topic at two depths: for Maya and for you.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wFilm": {
+   "x": 2820,
+   "y": 2214,
+   "text": "A short narrated film per idea, paused for a guess so it never goes passive.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wPlay": {
+   "x": 3290,
+   "y": 2214,
+   "text": "A small simulation: change one thing and see what happens.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wReceipts": {
+   "x": 3760,
+   "y": 2214,
+   "text": "Tap any sentence: its sources, who checked it, and where experts disagree.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wTogether": {
+   "x": 0,
+   "y": 3634,
+   "text": "Learning with a kid? The AI coaches you: the key idea, the common mix-up, three questions.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wTeachBack": {
+   "x": 470,
+   "y": 3634,
+   "text": "The kid explains it back. You get one gap to talk about, not a grade.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wMission": {
+   "x": 940,
+   "y": 3634,
+   "text": "Every topic ends with something real to do at home.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wMap": {
+   "x": 1410,
+   "y": 3634,
+   "text": "A lasting record of what you have learned, with links between topics.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wDone": {
+   "x": 1880,
+   "y": 3634,
+   "text": "No autoplay and no streaks. The session ends.",
+   "w": 390,
+   "fill": "gray"
+  },
+  "wMembership": {
+   "x": 2350,
+   "y": 3634,
+   "text": "One plan per household, held by an adult. No ads, no data sales.",
+   "w": 390,
+   "fill": "gray"
+  }
+ },
+ "designSystems": []
+}

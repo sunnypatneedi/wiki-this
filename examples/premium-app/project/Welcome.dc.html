@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+button{-webkit-tap-highlight-color:transparent}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: {{t.bg}}; color: {{t.label}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="flex: 1; min-height: 0; padding: 72px 24px 0; display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+    <svg width="88" height="88" viewBox="0 0 64 64" role="img" aria-label="WikiThis app icon"><rect width="64" height="64" rx="14.5" fill="#1D1D1F"></rect><path d="M14 42a18 18 0 0 1 36 0z" fill="#F5A524"></path><rect x="12" y="41" width="40" height="3" rx="1.5" fill="#F5F5F7"></rect><circle cx="47" cy="17" r="3.2" fill="#30D158"></circle></svg>
+    <div style="display: flex; flex-direction: column; gap: 6px"><h1 style="margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em">WikiThis</h1><span style="font-size: 17px; letter-spacing: -0.01em; color: {{t.sec}}">Learn anything. Every line checked.</span></div>
+  </div>
+
+  <sc-if value="{{showIntro}}" hint-placeholder-val="{{ true }}">
+    <div style="background: {{t.surface}}; border-radius: 20px; overflow: hidden; box-shadow: {{t.shadow}}"><div style="min-height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 16px; box-shadow: inset 0 -0.5px 0 {{t.sep}}"><span style="{{dot}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Receipts on every line</span><span style="font-size: 13px; color: {{t.sec}}">See the sources behind each sentence</span></span></div><div style="min-height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 16px; box-shadow: inset 0 -0.5px 0 {{t.sep}}"><span style="{{dot}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Made, not just written</span><span style="font-size: 13px; color: {{t.sec}}">A film, a simulation, something to do</span></span></div><div style="min-height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 16px"><span style="{{dot}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Alone or with a kid</span><span style="font-size: 13px; color: {{t.sec}}">Bring a kid along anytime</span></span></div></div>
+  </sc-if>
+
+  <sc-if value="{{showSaved}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <div style="background: {{t.greenBg}}; border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; gap: 12px">
+        <span style="{{dot}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+        <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em">18+ confirmed. Saved.</span><span style="font-size: 13px; color: {{t.sec}}">{{source}}</span></span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 20px; font-weight: 600; letter-spacing: -0.015em">Who’s Learning?</span>
+        <div role="radiogroup" aria-label="Who is learning" style="background: {{t.surface}}; border-radius: 20px; overflow: hidden; box-shadow: {{t.shadow}}">
+          <sc-for list="{{who}}" as="w" hint-placeholder-count="2">
+            <button type="button" role="radio" aria-checked="{{w.on}}" onClick="{{w.pick}}" style="width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border: 0; background: transparent; font: inherit; color: {{t.label}}; text-align: left; cursor: pointer; box-shadow: inset 0 -0.5px 0 {{w.line}}">
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600; letter-spacing: -0.01em">{{w.label}}</span><span style="font-size: 13px; line-height: 1.35; color: {{t.sec}}">{{w.sub}}</span></span>
+              <span style="{{w.radio}}"></span>
+            </button>
+          </sc-for>
+        </div>
+        <span style="font-size: 13px; color: {{t.sec}}; padding: 0 4px">You can change this anytime.</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showSelf}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 8px; text-align: center; padding: 0 8px">
+      <span style="font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em">Are you 18 or older?</span>
+      <span style="font-size: 15px; line-height: 1.45; color: {{t.sec}}">WikiThis accounts are for adults. We save your answer, not your birthday.</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showUnder}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 8px; text-align: center; padding: 0 8px">
+      <span style="font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em">Ask a grown-up to set this up</span>
+      <span style="font-size: 15px; line-height: 1.45; color: {{t.sec}}">WikiThis accounts are for adults 18 and over. Once they have one, you can learn together on it.</span>
+    </div>
+  </sc-if>
+</div>
+
+<div style="flex: none; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 10px">
+  <sc-if value="{{introIos}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <button type="button" onClick="{{ask}}" style="height: 52px; flex: none; border: 0; border-radius: 26px; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{t.btn}}; color: {{t.btnText}}">Continue</button>
+      <span style="text-align: center; font-size: 12px; line-height: 1.4; color: {{t.sec}}">For adults 18+. Apple can confirm your age range.<br>We never see your birthday.</span>
+    </div>
+  </sc-if>
+  <sc-if value="{{introWeb}}" hint-placeholder-val="{{ false }}">
+    <a href="Tonight.dc.html" style="height: 52px; flex: none; border: 0; border-radius: 26px; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{t.btn}}; color: {{t.btnText}}">Start Learning</a>
+  </sc-if>
+  <sc-if value="{{showSaved}}" hint-placeholder-val="{{ false }}">
+    <a href="Tonight.dc.html" style="height: 52px; flex: none; border: 0; border-radius: 26px; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{t.btn}}; color: {{t.btnText}}">Start Learning</a>
+  </sc-if>
+  <sc-if value="{{showSelf}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <button type="button" onClick="{{adult}}" style="height: 52px; flex: none; border: 0; border-radius: 26px; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{t.btn}}; color: {{t.btnText}}">I’m 18 or Older</button>
+      <button type="button" onClick="{{under}}" style="height: 52px; flex: none; border: 0; border-radius: 26px; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{t.fill}}; color: {{t.label}}">I’m Under 18</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{showUnder}}" hint-placeholder-val="{{ false }}">
+    <button type="button" onClick="{{restart}}" style="height: 52px; flex: none; border: 0; border-radius: 26px; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{t.fill}}; color: {{t.label}}">Back</button>
+  </sc-if>
+</div>
+
+<sc-if value="{{showSheet}}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.36); display: flex; align-items: flex-end; padding: 8px">
+    <div role="dialog" aria-modal="true" aria-label="Share your age range" style="width: 100%; box-sizing: border-box; background: {{t.surface}}; border-radius: 38px; padding: 28px 20px 20px; display: flex; flex-direction: column; gap: 18px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3)">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+        <svg width="52" height="52" viewBox="0 0 64 64" role="img" aria-label="WikiThis app icon"><rect width="64" height="64" rx="14.5" fill="#1D1D1F"></rect><path d="M14 42a18 18 0 0 1 36 0z" fill="#F5A524"></path><rect x="12" y="41" width="40" height="3" rx="1.5" fill="#F5F5F7"></rect><circle cx="47" cy="17" r="3.2" fill="#30D158"></circle></svg>
+        <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.015em">Share Your Age Range?</span>
+        <span style="font-size: 15px; line-height: 1.45; color: {{t.sec}}">WikiThis is asking if you’re 18 or older. Only the range is shared, never your birthday.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <button type="button" onClick="{{share}}" style="height: 52px; flex: none; border: 0; border-radius: 26px; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{t.btn}}; color: {{t.btnText}}">Share Age Range</button>
+        <button type="button" onClick="{{decline}}" style="height: 52px; flex: none; border: 0; border-radius: 26px; font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{t.fill}}; color: {{t.label}}">Don’t Share</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"step":{"editor":"enum","options":["intro","sheet","saved","self","under"],"default":"intro"},"web":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  theme() {
+    const d = !!this.props.dark;
+    return d ? { bg: '#000000', surface: '#1C1C1E', fill: '#2C2C2E', segOn: '#636366', label: '#F5F5F7', sec: '#A1A1A6', sep: '#38383A', btn: '#F5F5F7', btnText: '#000000', green: '#30D158', greenBg: 'rgba(48,209,88,0.16)', amber: '#FFB340', amberFill: '#FFB340', amberBg: 'rgba(255,179,64,0.16)', glass: 'rgba(28,28,30,0.78)', glassBtn: 'rgba(255,255,255,0.10)', shadow: 'none', swOff: '#39393D', ring: 'rgba(255,255,255,0.10)' }
+      : { bg: '#F5F5F7', surface: '#FFFFFF', fill: '#E8E8ED', segOn: '#FFFFFF', label: '#1D1D1F', sec: '#636366', sep: '#D2D2D7', btn: '#1D1D1F', btnText: '#FFFFFF', green: '#1A7F37', greenBg: 'rgba(26,127,55,0.10)', amber: '#A35400', amberFill: '#F5A524', amberBg: 'rgba(245,165,36,0.16)', glass: 'rgba(255,255,255,0.78)', glassBtn: 'rgba(0,0,0,0.05)', shadow: '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.06)', swOff: '#E9E9EB', ring: 'rgba(0,0,0,0.06)' };
+  }
+  seg(on, t) { return 'flex: 1; min-height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; font-weight: ' + (on ? 600 : 500) + '; letter-spacing: -0.01em; cursor: pointer; color: ' + t.label + '; background: ' + (on ? t.segOn : 'transparent') + '; box-shadow: ' + (on ? '0 1px 4px rgba(0,0,0,0.14)' : 'none'); }
+  sw(on, t) { return { track: 'flex: none; width: 51px; height: 31px; border-radius: 16px; padding: 2px; box-sizing: border-box; display: flex; align-items: center; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#34C759' : t.swOff), knob: 'width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2)' }; }
+  chk(on, t) { return 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + t.green : 'border: 1.5px solid ' + t.sep); }
+  constructor(p) { super(p); this.state = { step: p.step || 'intro', via: 'apple', who: 'me' }; }
+  renderVals() {
+    const t = this.theme();
+    const s = this.state.step, web = !!this.props.web;
+    const who = [['me', 'Just me', 'Every topic at full depth.'], ['kid', 'Me and a kid', 'A kid version of each topic, plus a short brief for you.']].map(([id, label, sub], i) => {
+      const on = this.state.who === id;
+      return { label, sub, on: on ? 'true' : 'false', line: i === 0 ? t.sep : 'transparent', pick: () => this.setState({ who: id }),
+        radio: 'flex: none; width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; border: ' + (on ? '7px solid ' + t.label : '1.5px solid ' + t.sep) };
+    });
+    return { t, who, dot: this.chk(true, t),
+      showIntro: s === 'intro' || s === 'sheet', introIos: !web && (s === 'intro' || s === 'sheet'), introWeb: web && s === 'intro',
+      showSheet: s === 'sheet', showSaved: s === 'saved', showSelf: s === 'self', showUnder: s === 'under',
+      source: this.state.via === 'apple' ? 'From your Apple Account. We won’t ask again.' : 'You confirmed it. We won’t ask again.',
+      ask: () => this.setState({ step: 'sheet' }),
+      share: () => this.setState({ step: 'saved', via: 'apple' }),
+      decline: () => this.setState({ step: 'self' }),
+      adult: () => this.setState({ step: 'saved', via: 'self' }),
+      under: () => this.setState({ step: 'under' }),
+      restart: () => this.setState({ step: 'intro' }) };
+  }
+}
+</script>
+</body>
+</html>
